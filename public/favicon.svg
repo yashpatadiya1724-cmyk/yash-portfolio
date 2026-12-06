@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="22" fill="#F0EDE8" />
+  <!-- Origami Geometric Y in Milano Red (#BB080B) facets -->
+  <!-- Left upper wing -->
+  <polygon points="22,22 48,22 36,42" fill="#E0282C" />
+  <polygon points="22,22 36,42 54,68" fill="#BB080B" />
+  <polygon points="48,22 64,48 36,42" fill="#8A0507" />
+  <polygon points="36,42 64,48 54,68" fill="#D11317" />
+  <!-- Right upper wing -->
+  <polygon points="106,22 80,22 92,42" fill="#9E070A" />
+  <polygon points="106,22 92,42 74,68" fill="#8A0507" />
+  <polygon points="80,22 64,48 92,42" fill="#E0282C" />
+  <polygon points="92,42 64,48 74,68" fill="#BB080B" />
+  <!-- Center diamond & stem -->
+  <polygon points="64,48 54,68 64,84" fill="#A10609" />
+  <polygon points="64,48 74,68 64,84" fill="#D6191D" />
+  <polygon points="54,68 64,84 54,106" fill="#BB080B" />
+  <polygon points="74,68 64,84 74,94" fill="#8A0507" />
+  <polygon points="64,84 54,106 74,94" fill="#730406" />
+  <polygon points="54,106 64,106 74,94" fill="#D11317" />
+</svg>
