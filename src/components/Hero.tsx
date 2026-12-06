@@ -7,6 +7,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
+import { Download } from 'lucide-react';
 import { GeometricTrio, SelectionBox } from './DesignMotifs';
 
 export function Hero() {
@@ -157,6 +158,30 @@ export function Hero() {
           Web Developer at <span className="font-semibold text-[var(--text)]">Udaan Works</span> ·
           Building AI Systems, Web Apps &amp; Security Tooling.
         </motion.p>
+
+        <motion.div
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
+          animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.32 }}
+          className="mt-6 flex flex-wrap items-center justify-center gap-3"
+        >
+          <a
+            href="/Yash_Patadiya_Resume.pdf"
+            download="Yash_Patadiya_Resume.pdf"
+            data-magnetic
+            className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[var(--dark-bg)] text-[var(--text-on-dark)] hover:bg-[var(--accent)] hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-md shadow-black/15"
+          >
+            <Download className="w-3.5 h-3.5" />
+            Download Resume
+          </a>
+          <a
+            href="#projects"
+            data-magnetic
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-xs font-semibold uppercase tracking-wider transition-colors"
+          >
+            View Projects
+          </a>
+        </motion.div>
       </motion.div>
 
       {/* Bottom 3-Icon Geometric Cluster */}

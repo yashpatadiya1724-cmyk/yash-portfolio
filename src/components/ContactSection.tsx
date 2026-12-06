@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Github, Globe, Linkedin, Mail, Phone, Youtube } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Download, Github, Globe, Linkedin, Mail, Phone, Youtube } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { GeometricTrio } from './DesignMotifs';
 import { Reveal, SplitHeading } from './Reveal';
@@ -78,6 +78,14 @@ export function ContactSection() {
               <Youtube className="w-4 h-4" />
               YouTube
               <ArrowUpRight className="w-3 h-3 arrow-slide-icon opacity-60" />
+            </a>
+            <a
+              href="/Yash_Patadiya_Resume.pdf"
+              download="Yash_Patadiya_Resume.pdf"
+              className="arrow-slide-group inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline font-semibold transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              Resume PDF
             </a>
             <a
               href="#top"
