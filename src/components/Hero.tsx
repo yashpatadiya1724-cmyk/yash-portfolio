@@ -8,7 +8,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { Download } from 'lucide-react';
-import { GeometricTrio, SelectionBox } from './DesignMotifs';
+import { GeometricTrio } from './DesignMotifs';
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -101,13 +101,15 @@ export function Hero() {
             transition={{ type: 'spring', stiffness: 280, damping: 18 }}
             className="relative will-change-transform"
           >
-            <SelectionBox padding="p-1 sm:p-1.5" className="bg-[var(--dark-bg)] shadow-xl shadow-black/20">
-              <img
-                src="/mascot-logo.png"
-                alt="Yash Patadiya Camera-Eye Mascot"
-                className="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 object-cover grayscale contrast-125"
-              />
-            </SelectionBox>
+            <div className="p-[3px] rounded-full bg-gradient-to-tr from-[var(--accent)] via-[#e0282c] to-[var(--dark-bg)] shadow-xl shadow-black/20">
+              <div className="p-[3px] rounded-full bg-[var(--bg)]">
+                <img
+                  src="/mascot-logo.png"
+                  alt="Yash Patadiya Camera-Eye Mascot"
+                  className="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full object-cover grayscale contrast-125"
+                />
+              </div>
+            </div>
 
             <div className="hidden sm:flex items-start gap-1.5 absolute -bottom-14 left-1/2 -translate-x-1/4 whitespace-nowrap pointer-events-none">
               <svg
