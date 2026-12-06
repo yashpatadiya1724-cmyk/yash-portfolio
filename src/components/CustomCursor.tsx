@@ -6,13 +6,12 @@ export function CustomCursor() {
 
   const dotX = useMotionValue(-100);
   const dotY = useMotionValue(-100);
-  const ringX = useSpring(dotX, { stiffness: 320, damping: 28, mass: 0.45 });
-  const ringY = useSpring(dotY, { stiffness: 320, damping: 28, mass: 0.45 });
-  const ringScale = useSpring(1, { stiffness: 380, damping: 26 });
+  const trailX = useSpring(dotX, { stiffness: 300, damping: 26, mass: 0.4 });
+  const trailY = useSpring(dotY, { stiffness: 300, damping: 26, mass: 0.4 });
+  const pointerScale = useSpring(1, { stiffness: 420, damping: 26 });
   const opacity = useMotionValue(0);
 
-  const ringRef = useRef<HTMLDivElement | null>(null);
-  const labelRef = useRef<HTMLSpanElement | null>(null);
+  const trailRef = useRef<HTMLDivElement | null>(null);
   const activeMagneticRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -39,71 +38,47 @@ export function CustomCursor() {
   useEffect(() => {
     if (!enabled) return;
 
-    const resetRingStyle = () => {
-      const ring = ringRef.current;
-      const label = labelRef.current;
-      if (!ring || !label) return;
-      ring.style.width = '34px';
-      ring.style.height = '34px';
-      ring.style.borderRadius = '9999px';
-      ring.style.backgroundColor = 'transparent';
-      ring.style.borderWidth = '1.5px';
-      ring.style.mixBlendMode = 'difference';
-      label.textContent = '';
-      label.style.opacity = '0';
-      ringScale.set(1);
+    const resetTrailStyle = () => {
+      const trail = trailRef.current;
+      if (!trail) return;
+      trail.style.width = '8px';
+      trail.style.height = '8px';
+      trail.style.borderRadius = '1px';
+      trail.style.backgroundColor = 'transparent';
+      trail.style.borderWidth = '1.5px';
+      pointerScale.set(1);
     };
 
     const applyTargetState = (target: EventTarget | null) => {
-      const ring = ringRef.current;
-      const label = labelRef.current;
-      if (!ring || !label || !(target instanceof Element)) {
-        resetRingStyle();
+      const trail = trailRef.current;
+      if (!trail || !(target instanceof Element)) {
+        resetTrailStyle();
         return;
       }
 
       const inputEl = target.closest('input, textarea, [contenteditable="true"]');
       if (inputEl) {
-        ring.style.width = '3px';
-        ring.style.height = '24px';
-        ring.style.borderRadius = '2px';
-        ring.style.backgroundColor = 'var(--accent)';
-        ring.style.borderWidth = '0px';
-        label.textContent = '';
-        label.style.opacity = '0';
-        ringScale.set(1);
+        trail.style.width = '3px';
+        trail.style.height = '20px';
+        trail.style.borderRadius = '2px';
+        trail.style.backgroundColor = 'var(--accent)';
+        trail.style.borderWidth = '0px';
+        pointerScale.set(0.85);
         return;
       }
 
-      const cursorLabeled = target.closest<HTMLElement>('[data-cursor]');
-      if (cursorLabeled) {
-        const text = cursorLabeled.dataset.cursor ?? '';
-        ring.style.width = '68px';
-        ring.style.height = '68px';
-        ring.style.borderRadius = '9999px';
-        ring.style.backgroundColor = 'rgba(187, 8, 11, 0.94)';
-        ring.style.borderWidth = '1.5px';
-        ring.style.mixBlendMode = 'normal';
-        label.textContent = text;
-        label.style.opacity = text ? '1' : '0';
-        ringScale.set(1);
-        return;
-      }
-
-      const interactive = target.closest('a, button, [role="button"]');
+      const interactive = target.closest('a, button, [role="button"], [data-cursor]');
       if (interactive) {
-        ring.style.width = '48px';
-        ring.style.height = '48px';
-        ring.style.borderRadius = '9999px';
-        ring.style.backgroundColor = 'rgba(187, 8, 11, 0.16)';
-        ring.style.borderWidth = '1.5px';
-        label.textContent = '';
-        label.style.opacity = '0';
-        ringScale.set(1.08);
+        trail.style.width = '14px';
+        trail.style.height = '14px';
+        trail.style.borderRadius = '2px';
+        trail.style.backgroundColor = 'var(--accent)';
+        trail.style.borderWidth = '1.5px';
+        pointerScale.set(1.06);
         return;
       }
 
-      resetRingStyle();
+      resetTrailStyle();
     };
 
     const clearMagnetic = () => {
@@ -118,7 +93,6 @@ export function CustomCursor() {
       dotY.set(e.clientY);
       opacity.set(1);
 
-      // Magnetic pull within ~80px of [data-magnetic] elements
       const magneticEls = document.querySelectorAll<HTMLElement>('[data-magnetic]');
       let closestEl: HTMLElement | null = null;
       let closestDist = 80;
@@ -152,7 +126,7 @@ export function CustomCursor() {
     };
 
     const onMouseOver = (e: MouseEvent) => applyTargetState(e.target);
-    const onMouseDown = () => ringScale.set(0.8);
+    const onMouseDown = () => pointerScale.set(0.84);
     const onMouseUp = (e: MouseEvent) => applyTargetState(e.target);
     const onMouseLeave = () => {
       opacity.set(0);
@@ -176,57 +150,61 @@ export function CustomCursor() {
       document.documentElement.removeEventListener('mouseenter', onMouseEnter);
       clearMagnetic();
     };
-  }, [enabled, dotX, dotY, opacity, ringScale]);
+  }, [enabled, dotX, dotY, opacity, pointerScale]);
 
   if (!enabled) return null;
 
   return (
-    <div
-      aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-[9999]"
-      style={{ mixBlendMode: 'normal' }}
-    >
-      {/* Lagging Spring Ring */}
+    <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-[9999]">
+      {/* Trailing Micro-Square */}
       <motion.div
-        ref={ringRef}
+        ref={trailRef}
         style={{
-          x: ringX,
-          y: ringY,
-          scale: ringScale,
+          x: trailX,
+          y: trailY,
+          scale: pointerScale,
           opacity,
-          translateX: '-50%',
-          translateY: '-50%',
-          width: 34,
-          height: 34,
-          borderRadius: '9999px',
+          translateX: '14px',
+          translateY: '16px',
+          width: 8,
+          height: 8,
+          borderRadius: '1px',
           borderColor: 'var(--accent)',
           borderStyle: 'solid',
           borderWidth: '1.5px',
-          mixBlendMode: 'difference',
           transition:
-            'width 180ms cubic-bezier(0.22,1,0.36,1), height 180ms cubic-bezier(0.22,1,0.36,1), background-color 180ms ease, border-radius 180ms ease',
+            'width 160ms cubic-bezier(0.22,1,0.36,1), height 160ms cubic-bezier(0.22,1,0.36,1), background-color 160ms ease, border-radius 160ms ease',
         }}
-        className="fixed top-0 left-0 flex items-center justify-center will-change-transform"
-      >
-        <span
-          ref={labelRef}
-          className="text-[10px] font-bold tracking-widest uppercase text-white select-none transition-opacity duration-150"
-          style={{ opacity: 0 }}
-        />
-      </motion.div>
+        className="fixed top-0 left-0 will-change-transform"
+      />
 
-      {/* Instant Solid Dot */}
+      {/* Instant Geometric Arrow Pointer */}
       <motion.div
         style={{
           x: dotX,
           y: dotY,
+          scale: pointerScale,
           opacity,
-          translateX: '-50%',
-          translateY: '-50%',
-          backgroundColor: 'var(--accent)',
+          translateX: '-2px',
+          translateY: '-2px',
         }}
-        className="fixed top-0 left-0 w-2 h-2 rounded-full will-change-transform"
-      />
+        className="fixed top-0 left-0 will-change-transform"
+      >
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          style={{ filter: 'drop-shadow(0 2px 5px rgba(0,0,0,0.3))' }}
+        >
+          <path
+            d="M4 2l16 9-7 2-3 7L4 2z"
+            fill="#191919"
+            stroke="#bb080b"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </motion.div>
     </div>
   );
 }
