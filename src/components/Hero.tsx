@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import {
   motion,
   useMotionValue,
@@ -20,11 +20,73 @@ export function Hero() {
   const mascotScrollRotate = useTransform(scrollY, [0, 500], [0, 8]);
   const scrollHintOpacity = useTransform(scrollY, [0, 120], [1, 0]);
 
-  // Subtle mouse parallax for hero mascot
+  // Subtle mouse parallax for hero coin
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const mascotMouseX = useSpring(mouseX, { stiffness: 180, damping: 24 });
   const mascotMouseY = useSpring(mouseY, { stiffness: 180, damping: 24 });
+
+  // 3D Coin Flip state (front = Robot Mascot, back = B&W Yash Portrait)
+  const [flipDeg, setFlipDeg] = useState(0);
+  const coinTiltXRaw = useMotionValue(0);
+  const coinTiltYRaw = useMotionValue(0);
+  const coinTiltX = useSpring(coinTiltXRaw, { stiffness: 260, damping: 22 });
+  const coinTiltY = useSpring(coinTiltYRaw, { stiffness: 260, damping: 22 });
+  const lastSideRef = useRef<'left' | 'right' | null>(null);
+  const lastFlipAtRef = useRef(0);
+  const dragStartXRef = useRef<number | null>(null);
+
+  const triggerFlip = (dir: 1 | -1 = 1) => {
+    const now = Date.now();
+    if (now - lastFlipAtRef.current < 320) return;
+    lastFlipAtRef.current = now;
+    setFlipDeg((prev) => prev + 180 * dir);
+  };
+
+  const handleCoinPointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width;
+    lastSideRef.current = relX < 0.5 ? 'left' : 'right';
+  };
+
+  const handleCoinPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReduced) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width;
+    const relY = (e.clientY - rect.top) / rect.height;
+
+    coinTiltXRaw.set((0.5 - relY) * 18);
+    coinTiltYRaw.set((relX - 0.5) * 22);
+
+    // Detect cursor sweep across center (left -> right or right -> left)
+    if (lastSideRef.current === 'left' && relX > 0.62) {
+      lastSideRef.current = 'right';
+      triggerFlip(1);
+    } else if (lastSideRef.current === 'right' && relX < 0.38) {
+      lastSideRef.current = 'left';
+      triggerFlip(-1);
+    }
+  };
+
+  const handleCoinPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragStartXRef.current = e.clientX;
+  };
+
+  const handleCoinPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const delta = e.clientX - dragStartXRef.current;
+    dragStartXRef.current = null;
+    if (Math.abs(delta) > 18) {
+      triggerFlip(delta > 0 ? 1 : -1);
+    }
+  };
+
+  const handleCoinPointerLeave = () => {
+    lastSideRef.current = null;
+    dragStartXRef.current = null;
+    coinTiltXRaw.set(0);
+    coinTiltYRaw.set(0);
+  };
 
   const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (prefersReduced) return;
@@ -67,7 +129,7 @@ export function Hero() {
         </motion.span>
       </div>
 
-      {/* Center Mega Wordmark: PORTF [MASCOT] LIO */}
+      {/* Center Mega Wordmark: PORTF [3D COIN] LIO */}
       <motion.div
         style={
           prefersReduced
@@ -86,6 +148,7 @@ export function Hero() {
             PORTF
           </span>
 
+          {/* Interactive 3D Coin: Robot Mascot (Front) <-> B&W Yash Photo (Back) */}
           <motion.div
             data-magnetic
             style={
@@ -97,18 +160,80 @@ export function Hero() {
                     rotate: mascotScrollRotate,
                   }
             }
-            whileHover={prefersReduced ? undefined : { scale: 1.09, rotate: -4 }}
-            transition={{ type: 'spring', stiffness: 280, damping: 18 }}
             className="relative will-change-transform"
           >
-            <div className="p-[3px] rounded-full bg-gradient-to-tr from-[var(--accent)] via-[#e0282c] to-[var(--dark-bg)] shadow-xl shadow-black/20">
-              <div className="p-[3px] rounded-full bg-[var(--bg)]">
-                <img
-                  src="/mascot-logo.png"
-                  alt="Yash Patadiya Camera-Eye Mascot"
-                  className="w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full object-cover grayscale contrast-125"
-                />
-              </div>
+            <div
+              role="button"
+              tabIndex={0}
+              aria-label="Flip coin between robot mascot and Yash Patadiya portrait"
+              onClick={() => triggerFlip(1)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  triggerFlip(1);
+                }
+              }}
+              onPointerEnter={handleCoinPointerEnter}
+              onPointerMove={handleCoinPointerMove}
+              onPointerDown={handleCoinPointerDown}
+              onPointerUp={handleCoinPointerUp}
+              onPointerLeave={handleCoinPointerLeave}
+              className="cursor-pointer touch-pan-y"
+              style={{ perspective: 900 }}
+            >
+              <motion.div
+                style={
+                  prefersReduced
+                    ? undefined
+                    : {
+                        rotateX: coinTiltX,
+                        rotateY: coinTiltY,
+                        transformStyle: 'preserve-3d',
+                      }
+                }
+              >
+                <motion.div
+                  animate={
+                    prefersReduced
+                      ? { opacity: 1 }
+                      : { rotateY: flipDeg }
+                  }
+                  transition={{ type: 'spring', stiffness: 210, damping: 20, mass: 0.9 }}
+                  style={{ transformStyle: 'preserve-3d' }}
+                  className="relative w-[74px] h-[74px] sm:w-[106px] sm:h-[106px] md:w-[122px] md:h-[122px] lg:w-[138px] lg:h-[138px]"
+                >
+                  {/* Front Face: Camera-Eye Robot Mascot */}
+                  <div
+                    style={{ backfaceVisibility: 'hidden' }}
+                    className="absolute inset-0 p-[3px] rounded-full bg-gradient-to-tr from-[var(--accent)] via-[#e0282c] to-[var(--dark-bg)] shadow-xl shadow-black/20"
+                  >
+                    <div className="w-full h-full p-[3px] rounded-full bg-[var(--bg)]">
+                      <img
+                        src="/mascot-logo.png"
+                        alt="Yash Patadiya Camera-Eye Mascot"
+                        className="w-full h-full rounded-full object-cover grayscale contrast-125 pointer-events-none"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Back Face: Yash Black & White Portrait */}
+                  <div
+                    style={{
+                      backfaceVisibility: 'hidden',
+                      transform: 'rotateY(180deg)',
+                    }}
+                    className="absolute inset-0 p-[3px] rounded-full bg-gradient-to-tr from-[var(--dark-bg)] via-[#404040] to-[var(--accent)] shadow-xl shadow-black/25"
+                  >
+                    <div className="w-full h-full p-[3px] rounded-full bg-[var(--bg)]">
+                      <img
+                        src="/yash-coin-photo.jpg"
+                        alt="Yash Patadiya Black & White Portrait"
+                        className="w-full h-full rounded-full object-cover object-top grayscale contrast-115 pointer-events-none"
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
             </div>
 
             <div className="hidden sm:flex items-start gap-1.5 absolute -bottom-14 left-1/2 -translate-x-1/4 whitespace-nowrap pointer-events-none">
