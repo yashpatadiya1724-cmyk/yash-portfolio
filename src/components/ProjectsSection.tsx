@@ -156,17 +156,19 @@ export function ProjectsSection() {
           <span className="text-[var(--accent)] font-semibold">59+ REPOSITORIES</span>
         </div>
 
-        <Reveal variant="fade-up" className="text-center py-6 sm:py-10">
-          <h2 className="font-display font-bold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-[var(--text-on-dark)] leading-tight">
-            <SplitHeading text="AI, SECURITY &" as="span" className="inline" />{' '}
-            <SelectionBox variant="light" padding="px-3 sm:px-5 py-1" className="text-white mt-2 sm:mt-0">
+        <div className="text-center py-6 sm:py-10">
+          <h2 className="font-display font-bold text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-[var(--text-on-dark)] leading-tight flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <SplitHeading text="AI, SECURITY &" as="span" className="inline-block" />
+            <SelectionBox variant="light" padding="px-3 sm:px-5 py-1" className="text-white">
               SYSTEMS
             </SelectionBox>
           </h2>
-          <p className="mt-5 text-sm sm:text-base text-[var(--text-muted-on-dark)] max-w-xl mx-auto">
-            Production web applications, cybersecurity platforms, and Rust/Python systems built from scratch.
-          </p>
-        </Reveal>
+          <Reveal variant="fade-up" delay={0.1}>
+            <p className="mt-5 text-sm sm:text-base text-[var(--text-muted-on-dark)] max-w-xl mx-auto">
+              Production web applications, cybersecurity platforms, and Rust/Python systems built from scratch.
+            </p>
+          </Reveal>
+        </div>
 
         <div className="flex items-center justify-between text-xs font-medium uppercase tracking-[0.18em] text-[var(--text-muted-on-dark)] mt-8 pb-8 border-b border-[var(--border-dark)]">
           <span>23.2156° N, 72.6369° E</span>

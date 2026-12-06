@@ -7,16 +7,17 @@ export function ContactSection() {
   return (
     <footer id="contact" className="py-24 bg-graph-light text-[var(--text)] border-t border-[var(--border)]">
       <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
-        <Reveal variant="fade-up" className="flex flex-col items-center">
+        <div className="flex flex-col items-center">
           <GeometricTrio color="var(--text)" accent="var(--accent)" size={20} />
 
-          <h2 className="mt-6 font-display font-extrabold text-5xl sm:text-7xl md:text-8xl uppercase tracking-tight text-[var(--text)]">
-            <SplitHeading text="THANK YOU" as="span" className="inline" />
+          <h2 className="mt-6 font-display font-extrabold text-5xl sm:text-7xl md:text-8xl uppercase tracking-tight text-[var(--text)] flex items-baseline justify-center">
+            <SplitHeading text="THANK YOU" as="span" className="inline-block" />
             <span className="text-[var(--accent)]">.</span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-[var(--text-muted)] max-w-md">
-            Available for full-stack engineering, AI systems, and startup MVP collaborations.
-          </p>
+          <Reveal variant="fade-up" delay={0.08} className="w-full flex flex-col items-center">
+            <p className="mt-4 text-sm sm:text-base text-[var(--text-muted)] max-w-md">
+              Available for full-stack engineering, AI systems, and startup MVP collaborations.
+            </p>
 
           <div className="mt-12 w-full grid sm:grid-cols-3 gap-4 border-y border-[var(--border)] py-6">
             <a
@@ -87,7 +88,8 @@ export function ContactSection() {
             </a>
             <span>© {new Date().getFullYear()} {PROFILE.name}</span>
           </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </footer>
   );

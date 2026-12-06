@@ -41,15 +41,17 @@ export function BuilderLabSection() {
   return (
     <section id="lab" className="py-24 bg-graph-light text-[var(--text)] overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <Reveal variant="fade-up" className="text-center mb-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)] mb-2">
-            SNAPSHOTS FROM
-          </p>
+        <div className="text-center mb-16">
+          <Reveal variant="fade-up">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)] mb-2">
+              SNAPSHOTS FROM
+            </p>
+          </Reveal>
           <SplitHeading
             text="THE STUDIO"
             className="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight"
           />
-        </Reveal>
+        </div>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto items-center px-2">
           {POLAROIDS.map((card, idx) => {

@@ -122,7 +122,7 @@ export function SplitHeading({
             className="inline-block"
             initial={{ y: '105%', opacity: 0 }}
             whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{
               duration: 0.48,
               delay: idx * 0.055,
