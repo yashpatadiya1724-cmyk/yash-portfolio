@@ -24,8 +24,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#0C0C0C]/92 backdrop-blur-md border-b border-white/15 text-white'
-          : 'bg-[#ECECEC]/85 backdrop-blur-sm border-b border-black/10 text-[#111111]'
+          ? 'bg-[var(--dark-bg)]/95 backdrop-blur-md border-b border-[var(--border-dark)] text-[var(--text-on-dark)]'
+          : 'bg-[var(--bg)]/90 backdrop-blur-sm border-b border-[var(--border)] text-[var(--text)]'
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 h-15 flex items-center justify-between">
@@ -33,10 +33,10 @@ export function Navbar() {
           <img
             src="/mascot-logo.png"
             alt="Yash Mascot Logo"
-            className="w-8 h-8 rounded-md object-cover border border-black/30 grayscale contrast-125"
+            className="w-8 h-8 rounded-md object-cover border border-[var(--border)] grayscale contrast-125"
           />
           <span className="font-display font-extrabold tracking-tight text-sm sm:text-base uppercase">
-            YASH<span className={scrolled ? 'text-neutral-400' : 'text-neutral-500'}>.26</span>
+            YASH<span className="text-[var(--accent)]">.26</span>
           </span>
         </a>
 
@@ -45,10 +45,10 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className={`px-3 py-1.5 text-xs font-mono uppercase tracking-wider rounded-md transition-colors ${
+              className={`px-3 py-1.5 text-xs font-medium uppercase tracking-wider rounded-md transition-colors ${
                 scrolled
-                  ? 'text-neutral-300 hover:text-white hover:bg-white/10'
-                  : 'text-neutral-700 hover:text-black hover:bg-black/5'
+                  ? 'text-[var(--text-muted-on-dark)] hover:text-white hover:bg-white/10'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-black/5'
               }`}
             >
               {item.label}
@@ -56,11 +56,7 @@ export function Navbar() {
           ))}
           <a
             href="#contact"
-            className={`ml-2 px-4 py-2 text-xs font-mono uppercase tracking-wider font-semibold rounded-md transition-colors ${
-              scrolled
-                ? 'bg-white text-[#111111] hover:bg-neutral-200'
-                : 'bg-[#111111] text-white hover:bg-neutral-800'
-            }`}
+            className="ml-2 px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-md bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] transition-colors"
           >
             Contact
           </a>
@@ -80,14 +76,14 @@ export function Navbar() {
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="md:hidden bg-[#0C0C0C] text-white border-b border-white/15 px-5 py-4 space-y-1"
+          className="md:hidden bg-[var(--dark-bg)] text-[var(--text-on-dark)] border-b border-[var(--border-dark)] px-5 py-4 space-y-1"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="block px-3 py-2 rounded-md text-xs font-mono uppercase tracking-wider text-neutral-200 hover:bg-white/10"
+              className="block px-3 py-2 rounded-md text-xs font-medium uppercase tracking-wider text-[var(--text-muted-on-dark)] hover:bg-white/10 hover:text-white"
             >
               {item.label}
             </a>
@@ -95,7 +91,7 @@ export function Navbar() {
           <a
             href="#contact"
             onClick={() => setMobileOpen(false)}
-            className="block px-3 py-2 rounded-md text-xs font-mono uppercase tracking-wider bg-white text-[#111111] font-semibold text-center mt-2"
+            className="block px-3 py-2 rounded-md text-xs uppercase tracking-wider bg-[var(--accent)] text-white font-semibold text-center mt-2"
           >
             Contact
           </a>

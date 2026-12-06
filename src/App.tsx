@@ -9,7 +9,7 @@ import { ContactSection } from './components/ContactSection';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#ECECEC] text-[#111111]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <Navbar />
       <main>
         <Hero />

@@ -3,24 +3,23 @@ import { SKILL_GROUPS } from '../data/portfolio';
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="py-24 bg-[#F5F5F5] text-[#111111] border-y border-neutral-300">
+    <section id="skills" className="py-24 bg-[var(--surface)] text-[var(--text)] border-y border-[var(--border)]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-500 mb-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
               TECHNICAL MATRIX
             </p>
-            <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight">
+            <h2 className="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight">
               STACK &amp; CAPABILITIES
             </h2>
           </div>
-          <p className="font-mono text-xs uppercase tracking-wider text-neutral-500">
+          <p className="text-xs font-medium uppercase tracking-wider text-[var(--text-muted)]">
             FULL-STACK · AI · SECURITY · SYSTEMS
           </p>
         </div>
 
-        {/* Hairline-Bordered Monochrome Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-neutral-300 bg-[#F5F5F5]">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--border)] bg-[var(--surface)]">
           {SKILL_GROUPS.map((group, idx) => (
             <motion.div
               key={group.title}
@@ -28,23 +27,23 @@ export function SkillsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="p-7 border-r border-b border-neutral-300 flex flex-col justify-between hover:bg-white transition-colors"
+              className="p-7 border-r border-b border-[var(--border)] flex flex-col justify-between hover:bg-[var(--surface-elevated)] transition-colors"
             >
               <div>
                 <div className="flex items-center justify-between mb-5">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 font-semibold">
+                  <span className="text-xs uppercase tracking-[0.18em] text-[var(--text-muted)] font-semibold">
                     0{idx + 1} / DISCIPLINE
                   </span>
-                  <span className="w-2 h-2 bg-[#111111]" />
+                  <span className="w-2 h-2 bg-[var(--accent)]" />
                 </div>
-                <h3 className="font-display font-extrabold text-lg uppercase tracking-tight mb-4">
+                <h3 className="font-display font-bold text-lg uppercase tracking-tight mb-4">
                   {group.title}
                 </h3>
                 <div className="flex flex-wrap gap-1.5">
                   {group.items.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 text-xs font-mono bg-[#111111] text-white rounded-xs"
+                      className="px-2.5 py-1 text-xs font-medium bg-[var(--dark-bg)] text-[var(--text-on-dark)] rounded-xs"
                     >
                       {skill}
                     </span>
@@ -54,16 +53,15 @@ export function SkillsSection() {
             </motion.div>
           ))}
 
-          {/* 6th Cell */}
-          <div className="p-7 border-r border-b border-neutral-300 bg-[#111111] text-white flex flex-col justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+          <div className="p-7 border-r border-b border-[var(--border)] bg-[var(--dark-bg)] text-[var(--text-on-dark)] flex flex-col justify-between">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
               06 / METHODOLOGY
             </span>
             <div>
-              <p className="font-display font-black text-2xl uppercase leading-tight mb-2">
+              <p className="font-display font-bold text-2xl uppercase leading-tight mb-2">
                 SHIP FAST. TEST HARD.
               </p>
-              <p className="text-xs text-neutral-400 font-mono">
+              <p className="text-xs sm:text-sm text-[var(--text-muted-on-dark)]">
                 Playwright · Pytest · Vitest · Docker · Vercel · Railway
               </p>
             </div>

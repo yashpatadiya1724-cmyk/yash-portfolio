@@ -2,53 +2,62 @@
 
 @layer base {
   :root {
-    --font-display: "Unbounded", system-ui, sans-serif;
-    --font-sans: "Inter", system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", monospace;
-    --font-hand: "Caveat", cursive;
+    /* Color Tokens: Milano Red + Cararra + Chalk + Slate + Carbon Black */
+    --bg: #f0ede8;
+    --surface: #e8e5df;
+    --surface-elevated: #ffffff;
+    --dark-bg: #191919;
+    --dark-surface: #222222;
+    --text: #191919;
+    --text-muted: #52504c;
+    --text-on-dark: #f0ede8;
+    --text-muted-on-dark: #c9c5be;
+    --accent: #bb080b;
+    --accent-hover: #990609;
+    --border: #c9c5be;
+    --border-dark: #333333;
+
+    /* Typography Tokens (2 Families) */
+    --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
   }
 
   body {
-    font-family: var(--font-sans);
-    background-color: #eaeaea;
-    color: #111111;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
     overflow-x: hidden;
   }
 
   h1, h2, h3, .font-display {
-    font-family: var(--font-display);
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
   }
 
-  .font-mono {
-    font-family: var(--font-mono);
-  }
-
+  .font-mono,
   .font-hand {
-    font-family: var(--font-hand);
+    font-family: var(--font-body);
   }
 }
 
-/* Light Crinkled Graph Paper Surface (#ECECEC + #D0D0D0 1px grid) */
+/* Light Graph Paper Surface (Cararra + Slate grid) */
 .bg-graph-light {
-  background-color: #ececec;
+  background-color: var(--bg);
   background-image:
-    radial-gradient(ellipse at 18% 22%, rgba(255, 255, 255, 0.72) 0%, transparent 50%),
-    radial-gradient(ellipse at 78% 68%, rgba(200, 200, 200, 0.48) 0%, transparent 52%),
-    radial-gradient(ellipse at 45% 88%, rgba(255, 255, 255, 0.5) 0%, transparent 45%),
-    linear-gradient(to right, rgba(17, 17, 17, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 17, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    linear-gradient(to right, rgba(25, 25, 25, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 25, 25, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
-/* Dark Crinkled Graph Paper Surface (#0C0C0C + #222222 1px grid) */
+/* Dark Graph Paper Surface (Carbon Black + subtle Slate grid) */
 .bg-graph-dark {
-  background-color: #0c0c0c;
+  background-color: var(--dark-bg);
   background-image:
-    radial-gradient(ellipse at 25% 15%, rgba(255, 255, 255, 0.05) 0%, transparent 55%),
-    radial-gradient(ellipse at 75% 80%, rgba(255, 255, 255, 0.03) 0%, transparent 55%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    linear-gradient(to right, rgba(201, 197, 190, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 197, 190, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
 }
 
 /* Jagged Paper Cutout Polygon for Portrait Sticker */
@@ -86,9 +95,9 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0c0c0c;
+  background: var(--dark-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #404040;
+  background: var(--accent);
   border-radius: 4px;
 }

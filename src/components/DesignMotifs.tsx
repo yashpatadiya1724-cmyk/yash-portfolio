@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 
 export function GeometricTrio({
-  color = '#111111',
-  accent = '#111111',
+  color = 'var(--text)',
+  accent = 'var(--accent)',
   size = 18,
 }: {
   color?: string;
@@ -12,15 +12,12 @@ export function GeometricTrio({
 }) {
   return (
     <div className="inline-flex items-center gap-3" aria-hidden="true">
-      {/* 8-point spiky burst */}
       <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
         <path d="M12 0L14.6 7.4L22 4.8L17.2 10.9L24 12L17.2 13.1L22 19.2L14.6 16.6L12 24L9.4 16.6L2 19.2L6.8 13.1L0 12L6.8 10.9L2 4.8L9.4 7.4L12 0Z" />
       </svg>
-      {/* 4-point concave star */}
       <svg width={size} height={size} viewBox="0 0 24 24" fill={accent}>
         <path d="M12 0C12.8 7.6 16.4 11.2 24 12C16.4 12.8 12.8 16.4 12 24C11.2 16.4 7.6 12.8 0 12C7.6 11.2 11.2 7.6 12 0Z" />
       </svg>
-      {/* 4-leaf rounded clover */}
       <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
         <circle cx="12" cy="6.5" r="4.5" />
         <circle cx="12" cy="17.5" r="4.5" />
@@ -42,11 +39,11 @@ export function SelectionBox({
   padding?: string;
   variant?: 'dark' | 'light';
 }) {
-  const borderClass = variant === 'light' ? 'border-white' : 'border-[#111111]';
+  const borderClass = 'border-[var(--accent)]';
   const handleClass =
     variant === 'light'
-      ? 'bg-[#0C0C0C] border-white'
-      : 'bg-white border-[#111111]';
+      ? 'bg-[var(--dark-bg)] border-[var(--accent)]'
+      : 'bg-[var(--surface-elevated)] border-[var(--accent)]';
 
   return (
     <motion.span
@@ -72,14 +69,14 @@ export function SelectionBox({
 export function MarqueeStrip({ items }: { items: string[] }) {
   const repeated = [...items, ...items, ...items, ...items];
   return (
-    <div className="w-full overflow-hidden bg-[#0D0D0D] border-y border-white/15 py-3.5 select-none">
+    <div className="w-full overflow-hidden bg-[var(--dark-bg)] border-y border-[var(--border-dark)] py-3.5 select-none">
       <div className="animate-marquee flex items-center gap-8">
         {repeated.map((label, idx) => (
           <div key={`${label}-${idx}`} className="flex items-center gap-8 shrink-0">
-            <span className="font-display font-extrabold text-sm sm:text-base tracking-[0.12em] uppercase text-white">
+            <span className="font-display font-bold text-sm sm:text-base tracking-[0.08em] uppercase text-[var(--text-on-dark)]">
               {label}
             </span>
-            <GeometricTrio color="#FFFFFF" accent="#A3A3A3" size={14} />
+            <GeometricTrio color="var(--text-on-dark)" accent="var(--accent)" size={14} />
           </div>
         ))}
       </div>
