@@ -22,6 +22,15 @@
     --font-body: "Inter", system-ui, sans-serif;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5rem;
+  }
+
   body {
     font-family: var(--font-body);
     font-size: 1rem;
@@ -42,7 +51,9 @@
   }
 }
 
-/* Light Graph Paper Surface (Cararra + Slate grid) */
+/* ==========================================================================
+   Graph Paper Surfaces & Cutout Shapes
+   ========================================================================== */
 .bg-graph-light {
   background-color: var(--bg);
   background-image:
@@ -51,7 +62,6 @@
   background-size: 36px 36px;
 }
 
-/* Dark Graph Paper Surface (Carbon Black + subtle Slate grid) */
 .bg-graph-dark {
   background-color: var(--dark-bg);
   background-image:
@@ -60,7 +70,6 @@
   background-size: 36px 36px;
 }
 
-/* Jagged Paper Cutout Polygon for Portrait Sticker */
 .clip-jagged-sticker {
   clip-path: polygon(
     2% 4%, 10% 1%, 19% 4%, 28% 0%, 38% 3%, 48% 1%, 58% 4%, 68% 0%, 78% 3%, 88% 1%, 97% 4%,
@@ -70,7 +79,139 @@
   );
 }
 
-/* Marquee Ticker Animation */
+/* ==========================================================================
+   Custom Cursor Rules
+   ========================================================================== */
+html.custom-cursor-active,
+html.custom-cursor-active a,
+html.custom-cursor-active button,
+html.custom-cursor-active [role="button"],
+html.custom-cursor-active [data-cursor] {
+  cursor: none !important;
+}
+
+html.custom-cursor-active input,
+html.custom-cursor-active textarea,
+html.custom-cursor-active [contenteditable="true"] {
+  cursor: text !important;
+}
+
+/* ==========================================================================
+   Desktop-Only Hover Polish (@media (hover: hover))
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  /* Navbar link underline growing from left */
+  .nav-underline-hover {
+    position: relative;
+  }
+  .nav-underline-hover::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.2rem;
+    height: 2px;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-underline-hover:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Contact button diagonal shine sweep */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shine::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+      115deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.32) 50%,
+      transparent 100%
+    );
+    transition: left 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .btn-shine:hover::before {
+    left: 140%;
+  }
+
+  /* Project card mouse spotlight & border glow */
+  .spotlight-card {
+    position: relative;
+    overflow: hidden;
+    transition: border-color 240ms ease, box-shadow 240ms ease;
+  }
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(187, 8, 11, 0.16),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 250ms ease;
+    pointer-events: none;
+  }
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+  .spotlight-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 18px 40px -16px rgba(187, 8, 11, 0.28);
+  }
+
+  /* Tech chips lift */
+  .chip-lift {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, color 200ms ease;
+  }
+  .chip-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Skill chips lift + accent fill */
+  .skill-chip-lift {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+  }
+  .skill-chip-lift:hover {
+    transform: translateY(-2px);
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Link arrow slide */
+  .arrow-slide-group .arrow-slide-icon {
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .arrow-slide-group:hover .arrow-slide-icon {
+    transform: translate(3px, -2px);
+  }
+
+  /* About photo red offset shadow shift */
+  .photo-offset-hover {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+  }
+  .photo-offset-hover:hover {
+    filter: drop-shadow(10px 10px 0px rgba(187, 8, 11, 0.85));
+  }
+}
+
+/* ==========================================================================
+   Marquee & Scrollbar
+   ========================================================================== */
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0%);
@@ -90,7 +231,6 @@
   animation-play-state: paused;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -100,4 +240,13 @@
 ::-webkit-scrollbar-thumb {
   background: var(--accent);
   border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
 }

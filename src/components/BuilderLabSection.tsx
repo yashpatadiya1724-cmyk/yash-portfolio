@@ -1,5 +1,6 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Shield, HeartPulse, Cpu } from 'lucide-react';
+import { Reveal, SplitHeading } from './Reveal';
 
 const POLAROIDS = [
   {
@@ -35,23 +36,20 @@ const POLAROIDS = [
 ];
 
 export function BuilderLabSection() {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section id="lab" className="py-24 bg-graph-light text-[var(--text)] overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="text-center mb-16"
-        >
+        <Reveal variant="fade-up" className="text-center mb-16">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)] mb-2">
             SNAPSHOTS FROM
           </p>
-          <h2 className="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight">
-            THE STUDIO
-          </h2>
-        </motion.div>
+          <SplitHeading
+            text="THE STUDIO"
+            className="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight"
+          />
+        </Reveal>
 
         <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto items-center px-2">
           {POLAROIDS.map((card, idx) => {
@@ -59,11 +57,11 @@ export function BuilderLabSection() {
             return (
               <motion.div
                 key={card.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
+                whileInView={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.1 }}
-                whileHover={{ y: -12, rotate: 0, scale: 1.04 }}
+                transition={{ duration: 0.45, delay: prefersReduced ? 0 : idx * 0.1 }}
+                whileHover={prefersReduced ? undefined : { y: -12, rotate: 0, scale: 1.04 }}
                 className={`relative bg-[var(--surface-elevated)] p-3.5 pb-6 rounded-xs shadow-xl shadow-black/15 border border-[var(--border)] ${card.rotate} transition-shadow cursor-default`}
               >
                 <span

@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { motion, useReducedMotion, useScroll, useVelocity } from 'framer-motion';
 
 export function GeometricTrio({
   color = 'var(--text)',
@@ -39,6 +39,7 @@ export function SelectionBox({
   padding?: string;
   variant?: 'dark' | 'light';
 }) {
+  const prefersReduced = useReducedMotion();
   const borderClass = 'border-[var(--accent)]';
   const handleClass =
     variant === 'light'
@@ -47,7 +48,7 @@ export function SelectionBox({
 
   return (
     <motion.span
-      initial={{ opacity: 0.85, scale: 0.96 }}
+      initial={prefersReduced ? { opacity: 1 } : { opacity: 0.85, scale: 0.96 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.35 }}
@@ -68,9 +69,29 @@ export function SelectionBox({
 
 export function MarqueeStrip({ items }: { items: string[] }) {
   const repeated = [...items, ...items, ...items, ...items];
+  const prefersReduced = useReducedMotion();
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+
+  useEffect(() => {
+    if (prefersReduced) return;
+
+    const unsubscribe = scrollVelocity.on('change', (v) => {
+      const el = trackRef.current;
+      if (!el) return;
+      const anims = el.getAnimations();
+      if (anims.length === 0) return;
+      const boost = Math.min(Math.abs(v) / 800, 1.8);
+      anims[0].playbackRate = 1 + boost;
+    });
+
+    return () => unsubscribe();
+  }, [prefersReduced, scrollVelocity]);
+
   return (
     <div className="w-full overflow-hidden bg-[var(--dark-bg)] border-y border-[var(--border-dark)] py-3.5 select-none">
-      <div className="animate-marquee flex items-center gap-8">
+      <div ref={trackRef} className="animate-marquee flex items-center gap-8">
         {repeated.map((label, idx) => (
           <div key={`${label}-${idx}`} className="flex items-center gap-8 shrink-0">
             <span className="font-display font-bold text-sm sm:text-base tracking-[0.08em] uppercase text-[var(--text-on-dark)]">

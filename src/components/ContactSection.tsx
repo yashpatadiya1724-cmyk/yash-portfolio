@@ -1,23 +1,18 @@
-import { motion } from 'framer-motion';
-import { ArrowUp, Github, Globe, Linkedin, Mail, Phone, Youtube } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Github, Globe, Linkedin, Mail, Phone, Youtube } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { GeometricTrio } from './DesignMotifs';
+import { Reveal, SplitHeading } from './Reveal';
 
 export function ContactSection() {
   return (
     <footer id="contact" className="py-24 bg-graph-light text-[var(--text)] border-t border-[var(--border)]">
       <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col items-center"
-        >
+        <Reveal variant="fade-up" className="flex flex-col items-center">
           <GeometricTrio color="var(--text)" accent="var(--accent)" size={20} />
 
           <h2 className="mt-6 font-display font-extrabold text-5xl sm:text-7xl md:text-8xl uppercase tracking-tight text-[var(--text)]">
-            THANK YOU<span className="text-[var(--accent)]">.</span>
+            <SplitHeading text="THANK YOU" as="span" className="inline" />
+            <span className="text-[var(--accent)]">.</span>
           </h2>
           <p className="mt-4 text-sm sm:text-base text-[var(--text-muted)] max-w-md">
             Available for full-stack engineering, AI systems, and startup MVP collaborations.
@@ -26,26 +21,29 @@ export function ContactSection() {
           <div className="mt-12 w-full grid sm:grid-cols-3 gap-4 border-y border-[var(--border)] py-6">
             <a
               href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+              className="arrow-slide-group inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[var(--text)] px-3 py-2.5 rounded-lg border border-transparent hover:border-[var(--accent)] hover:bg-[var(--surface-elevated)] hover:text-[var(--accent)] transition-all"
             >
               <Phone className="w-4 h-4 text-[var(--accent)]" />
               {PROFILE.phone}
+              <ArrowUpRight className="w-3.5 h-3.5 arrow-slide-icon opacity-60" />
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[var(--text)] hover:text-[var(--accent)] transition-colors truncate"
+              className="arrow-slide-group inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[var(--text)] px-3 py-2.5 rounded-lg border border-transparent hover:border-[var(--accent)] hover:bg-[var(--surface-elevated)] hover:text-[var(--accent)] transition-all truncate"
             >
               <Mail className="w-4 h-4 text-[var(--accent)] shrink-0" />
               <span className="truncate">{PROFILE.email}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 arrow-slide-icon opacity-60 shrink-0" />
             </a>
             <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[var(--text)] hover:text-[var(--accent)] transition-colors"
+              className="arrow-slide-group inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-[var(--text)] px-3 py-2.5 rounded-lg border border-transparent hover:border-[var(--accent)] hover:bg-[var(--surface-elevated)] hover:text-[var(--accent)] transition-all"
             >
               <Linkedin className="w-4 h-4 text-[var(--accent)]" />
               yash-patadiya
+              <ArrowUpRight className="w-3.5 h-3.5 arrow-slide-icon opacity-60" />
             </a>
           </div>
 
@@ -54,28 +52,31 @@ export function ContactSection() {
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
+              className="arrow-slide-group inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
             >
               <Github className="w-4 h-4" />
               GitHub
+              <ArrowUpRight className="w-3 h-3 arrow-slide-icon opacity-60" />
             </a>
             <a
               href={PROFILE.website}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
+              className="arrow-slide-group inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
             >
               <Globe className="w-4 h-4" />
               Mansitra.in
+              <ArrowUpRight className="w-3 h-3 arrow-slide-icon opacity-60" />
             </a>
             <a
               href={PROFILE.youtube}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
+              className="arrow-slide-group inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
             >
               <Youtube className="w-4 h-4" />
               YouTube
+              <ArrowUpRight className="w-3 h-3 arrow-slide-icon opacity-60" />
             </a>
             <a
               href="#top"
@@ -86,7 +87,7 @@ export function ContactSection() {
             </a>
             <span>© {new Date().getFullYear()} {PROFILE.name}</span>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </footer>
   );

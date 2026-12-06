@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { EDUCATION, EXPERIENCES, PROFILE } from '../data/portfolio';
 import { GeometricTrio, SelectionBox } from './DesignMotifs';
+import { Reveal, SplitHeading } from './Reveal';
 
 interface ToolTile {
   label: string;
@@ -71,6 +72,8 @@ const TOOL_TILES: ToolTile[] = [
 ];
 
 export function AboutSection() {
+  const prefersReduced = useReducedMotion();
+
   return (
     <section id="about" className="pt-20 pb-12 bg-graph-light text-[var(--text)] overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-24">
@@ -80,13 +83,7 @@ export function AboutSection() {
         </div>
 
         <div className="grid lg:grid-cols-12 gap-10 items-start">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="lg:col-span-3 flex flex-col items-start gap-4"
-          >
+          <Reveal variant="fade-left" className="lg:col-span-3 flex flex-col items-start gap-4">
             <SelectionBox padding="p-2" className="bg-[var(--dark-bg)]">
               <img
                 src="/mascot-logo.png"
@@ -99,19 +96,14 @@ export function AboutSection() {
               <p>20+ SECURITY TOOLS</p>
               <p>EN · HI · GU</p>
             </div>
-          </motion.div>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.08 }}
-            className="lg:col-span-5 space-y-8"
-          >
+          <Reveal variant="fade-up" delay={0.08} className="lg:col-span-5 space-y-8">
             <div>
-              <h2 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mb-3">
-                Builder by instinct.
-              </h2>
+              <SplitHeading
+                text="Builder by instinct."
+                className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mb-3"
+              />
               <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
                 <strong className="text-[var(--text)]">I&apos;m a BCA student and full-stack developer</strong>{' '}
                 who builds web apps, AI companions, and security tooling. Lately I&apos;ve been
@@ -138,15 +130,9 @@ export function AboutSection() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: 0.16 }}
-            className="lg:col-span-4 space-y-8"
-          >
+          <Reveal variant="fade-right" delay={0.16} className="lg:col-span-4 space-y-8">
             <div className="grid grid-cols-3 gap-2.5 max-w-[240px]">
               {TOOL_TILES.map((tile) => (
                 <div
@@ -181,7 +167,7 @@ export function AboutSection() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
 
@@ -210,7 +196,7 @@ export function AboutSection() {
                 </div>
               </div>
 
-              <div className="w-56 sm:w-64 md:w-72 lg:w-80 h-56 md:h-28 shrink-0" />
+              <div className="w-56 sm:w-64 md:w-72 lg:w-80 h-72 sm:h-80 md:h-28 shrink-0" />
 
               <div className="flex-1 text-center md:text-right select-none rotate-2 md:pl-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)] mb-2">
@@ -236,14 +222,14 @@ export function AboutSection() {
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.92 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
+          whileInView={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
-          whileHover={{ scale: 1.04, rotate: -1 }}
+          whileHover={prefersReduced ? undefined : { scale: 1.04, rotate: -1.5 }}
           transition={{ type: 'spring', stiffness: 220, damping: 18 }}
           className="absolute inset-0 flex items-center justify-center pointer-events-none"
         >
-          <div className="pointer-events-auto p-2.5 bg-[var(--accent)] clip-jagged-sticker shadow-2xl shadow-black/60 rotate-1">
+          <div className="pointer-events-auto photo-offset-hover p-2.5 bg-[var(--accent)] clip-jagged-sticker shadow-2xl shadow-black/60 rotate-1">
             <div className="bg-[var(--bg)] p-1 clip-jagged-sticker">
               <img
                 src={PROFILE.photo}

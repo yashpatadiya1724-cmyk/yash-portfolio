@@ -1,24 +1,64 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { GeometricTrio, SelectionBox } from './DesignMotifs';
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollY } = useScroll();
+  const wordmarkY = useTransform(scrollY, [0, 500], [0, -70]);
+  const wordmarkOpacity = useTransform(scrollY, [0, 460], [1, 0.35]);
+  const mascotScrollRotate = useTransform(scrollY, [0, 500], [0, 8]);
+  const scrollHintOpacity = useTransform(scrollY, [0, 120], [1, 0]);
+
+  // Subtle mouse parallax for hero mascot
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const mascotMouseX = useSpring(mouseX, { stiffness: 180, damping: 24 });
+  const mascotMouseY = useSpring(mouseY, { stiffness: 180, damping: 24 });
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (prefersReduced) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(nx * 16);
+    mouseY.set(ny * 12);
+  };
+
+  const handleHeroMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
     <section
+      ref={sectionRef}
       id="top"
+      onMouseMove={handleHeroMouseMove}
+      onMouseLeave={handleHeroMouseLeave}
       className="relative min-h-[92vh] flex flex-col justify-between pt-24 pb-12 bg-graph-light text-[var(--text)] overflow-hidden"
     >
       {/* Top Corner Technical Metadata */}
       <div className="max-w-6xl mx-auto w-full px-5 sm:px-8 flex items-center justify-between text-xs font-medium uppercase tracking-[0.18em] text-[var(--text-muted)]">
         <motion.span
-          initial={{ opacity: 0, x: -12 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -12 }}
+          animate={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0 }}
           transition={{ duration: 0.45 }}
         >
           DEVELOPER / ARCHITECT
         </motion.span>
         <motion.span
-          initial={{ opacity: 0, x: 12 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: 12 }}
+          animate={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0 }}
           transition={{ duration: 0.45 }}
           className="text-[var(--accent)] font-bold"
         >
@@ -27,10 +67,17 @@ export function Hero() {
       </div>
 
       {/* Center Mega Wordmark: PORTF [MASCOT] LIO */}
-      <div className="max-w-6xl mx-auto w-full px-5 sm:px-8 my-auto py-12 flex flex-col items-center">
+      <motion.div
+        style={
+          prefersReduced
+            ? undefined
+            : { y: wordmarkY, opacity: wordmarkOpacity }
+        }
+        className="max-w-6xl mx-auto w-full px-5 sm:px-8 my-auto py-12 flex flex-col items-center will-change-transform"
+      >
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+          animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
           className="relative flex flex-wrap items-center justify-center gap-2 sm:gap-3 select-none"
         >
@@ -39,9 +86,19 @@ export function Hero() {
           </span>
 
           <motion.div
-            whileHover={{ scale: 1.07, rotate: -3 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-            className="relative"
+            data-magnetic
+            style={
+              prefersReduced
+                ? undefined
+                : {
+                    x: mascotMouseX,
+                    y: mascotMouseY,
+                    rotate: mascotScrollRotate,
+                  }
+            }
+            whileHover={prefersReduced ? undefined : { scale: 1.09, rotate: -4 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 18 }}
+            className="relative will-change-transform"
           >
             <SelectionBox padding="p-1 sm:p-1.5" className="bg-[var(--dark-bg)] shadow-xl shadow-black/20">
               <img
@@ -91,8 +148,8 @@ export function Hero() {
         </div>
 
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+          animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
           className="mt-16 sm:mt-20 text-center text-sm sm:text-base text-[var(--text-muted)] max-w-xl font-medium"
         >
@@ -100,13 +157,14 @@ export function Hero() {
           Web Developer at <span className="font-semibold text-[var(--text)]">Udaan Works</span> ·
           Building AI Systems, Web Apps &amp; Security Tooling.
         </motion.p>
-      </div>
+      </motion.div>
 
       {/* Bottom 3-Icon Geometric Cluster */}
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
+        animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.35 }}
+        style={prefersReduced ? undefined : { opacity: scrollHintOpacity }}
         className="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col items-center gap-3"
       >
         <GeometricTrio color="var(--text)" accent="var(--accent)" size={20} />
