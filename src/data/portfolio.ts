@@ -141,7 +141,7 @@ export const PROJECTS: Project[] = [
     category: 'AI & HealthTech',
     stack: ['Electron', 'React', 'Node.js', 'Express', 'Groq SDK', 'Helmet', 'Docker'],
     githubUrl: 'https://github.com/yashpatadiya1724-cmyk/mansitra_APP',
-    liveUrl: 'https://mansitra-app.vercel.app',
+    liveUrl: 'https://www.mansitra.in/',
     stars: 7,
     highlight: 'Live Product',
   },

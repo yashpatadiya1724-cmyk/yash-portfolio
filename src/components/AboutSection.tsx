@@ -1,14 +1,73 @@
+import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { EDUCATION, EXPERIENCES, PROFILE } from '../data/portfolio';
 import { GeometricTrio, SelectionBox } from './DesignMotifs';
 
-const TOOL_TILES = [
-  { code: 'Py', label: 'Python', bg: 'bg-[var(--dark-bg)] text-[var(--text-on-dark)] border-[var(--dark-bg)]' },
-  { code: 'Ts', label: 'TypeScript', bg: 'bg-[var(--surface-elevated)] text-[var(--text)] border-[var(--border)]' },
-  { code: 'Rs', label: 'Rust', bg: 'bg-[var(--dark-bg)] text-[var(--text-on-dark)] border-[var(--dark-bg)]' },
-  { code: 'Re', label: 'React/Next', bg: 'bg-[var(--surface-elevated)] text-[var(--text)] border-[var(--border)]' },
-  { code: 'Fa', label: 'FastAPI', bg: 'bg-[var(--dark-bg)] text-[var(--text-on-dark)] border-[var(--dark-bg)]' },
-  { code: 'Ai', label: 'AI / LLM', bg: 'bg-[var(--accent)] text-white border-[var(--accent)]' },
+interface ToolTile {
+  label: string;
+  bg: string;
+  icon: ReactNode;
+}
+
+const TOOL_TILES: ToolTile[] = [
+  {
+    label: 'Python',
+    bg: 'bg-[var(--dark-bg)] text-[var(--text-on-dark)] border-[var(--dark-bg)]',
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor" aria-hidden="true">
+        <path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.032v-2.867s-.109-3.402 3.35-3.402h5.766s3.24.052 3.24-3.131V3.184S18.28 0 11.914 0zM8.708 1.85a1.045 1.045 0 1 1 0 2.09 1.045 1.045 0 0 1 0-2.09z" />
+        <path d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.032v2.867s.109 3.402-3.35 3.402H9.449s-3.24-.052-3.24 3.131v5.345S5.72 24 12.086 24zm3.206-1.85a1.045 1.045 0 1 1 0-2.09 1.045 1.045 0 0 1 0 2.09z" opacity="0.85" />
+      </svg>
+    ),
+  },
+  {
+    label: 'TypeScript',
+    bg: 'bg-[var(--surface-elevated)] text-[var(--text)] border-[var(--border)]',
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor" aria-hidden="true">
+        <path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Rust',
+    bg: 'bg-[var(--dark-bg)] text-[var(--text-on-dark)] border-[var(--dark-bg)]',
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor" aria-hidden="true">
+        <path d="M23.835 11.491l-1.555-.907a10.4 10.4 0 0 0-.294-1.674l1.169-1.363a.33.33 0 0 0-.08-.495l-1.766-.599a10.35 10.35 0 0 0-.682-1.554l.804-1.603a.33.33 0 0 0-.202-.458l-1.856-.166a10.27 10.27 0 0 0-1.028-1.339l.388-1.747a.33.33 0 0 0-.312-.392l-1.825.276a10.22 10.22 0 0 0-1.309-1.038l-.054-1.787a.33.33 0 0 0-.402-.3l-1.678.7a10.37 10.37 0 0 0-1.509-.673L12.165.165a.33.33 0 0 0-.465 0l-.907 1.555a10.4 10.4 0 0 0-1.674.294L7.756.845a.33.33 0 0 0-.495.08l-.599 1.766a10.35 10.35 0 0 0-1.554.682l-1.603-.804a.33.33 0 0 0-.458.202l-.166 1.856a10.27 10.27 0 0 0-1.339 1.028L.795 5.267a.33.33 0 0 0-.392.312l.276 1.825a10.22 10.22 0 0 0-1.038 1.309L-1.146 8.767a.33.33 0 0 0-.3.402l.7 1.678a10.37 10.37 0 0 0-.673 1.509l-1.416.826a.33.33 0 0 0 0 .465l1.555.907c.08.567.18 1.126.294 1.674l-1.169 1.363a.33.33 0 0 0 .08.495l1.766.599c.21.529.438 1.048.682 1.554l-.804 1.603a.33.33 0 0 0 .202.458l1.856.166c.324.462.668.909 1.028 1.339l-.388 1.747a.33.33 0 0 0 .312.392l1.825-.276c.42.368.857.715 1.309 1.038l.054 1.787a.33.33 0 0 0 .402.3l1.678-.7c.495.245 1 .47 1.509.673l.826 1.416a.33.33 0 0 0 .465 0l.907-1.555c.567-.08 1.126-.18 1.674-.294l1.363 1.169a.33.33 0 0 0 .495-.08l.599-1.766c.529-.21 1.048-.438 1.554-.682l1.603.804a.33.33 0 0 0 .458-.202l.166-1.856c.462-.324.909-.668 1.339-1.028l1.747.388a.33.33 0 0 0 .392-.312l-.276-1.825c.368-.42.715-.857 1.038-1.309l1.787-.054a.33.33 0 0 0 .3-.402l-.7-1.678c.245-.495.47-1 .673-1.509l1.416-.826a.33.33 0 0 0 0-.465zM12 18.25A6.25 6.25 0 1 1 12 5.75a6.25 6.25 0 0 1 0 12.5zm1.2-6.5h-2.5V9.5h2.5c.69 0 1.25.56 1.25 1.25v.5c0 .69-.56 1.25-1.25 1.25z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'React / Next',
+    bg: 'bg-[var(--surface-elevated)] text-[var(--text)] border-[var(--border)]',
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+        <ellipse cx="12" cy="12" rx="10" ry="4.2" />
+        <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)" />
+        <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)" />
+      </svg>
+    ),
+  },
+  {
+    label: 'FastAPI',
+    bg: 'bg-[var(--dark-bg)] text-[var(--text-on-dark)] border-[var(--dark-bg)]',
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor" aria-hidden="true">
+        <path d="M12 0C5.375 0 0 5.375 0 12s5.375 12 12 12 12-5.375 12-12S18.625 0 12 0zm-.624 21.62v-7.528H7.19L13.203 2.38v7.528h4.029L11.376 21.62z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'AI / LLM',
+    bg: 'bg-[var(--accent)] text-white border-[var(--accent)]',
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor" aria-hidden="true">
+        <path d="M12 1.5l2.35 6.15L20.5 10l-6.15 2.35L12 18.5l-2.35-6.15L3.5 10l6.15-2.35L12 1.5zm6.5 13l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1 1.1-2.9z" />
+      </svg>
+    ),
+  },
 ];
 
 export function AboutSection() {
@@ -91,14 +150,12 @@ export function AboutSection() {
             <div className="grid grid-cols-3 gap-2.5 max-w-[240px]">
               {TOOL_TILES.map((tile) => (
                 <div
-                  key={tile.code}
+                  key={tile.label}
                   title={tile.label}
-                  className={`aspect-square rounded-xl border-2 flex flex-col items-center justify-center shadow-sm transition-transform hover:-translate-y-1 ${tile.bg}`}
+                  className={`aspect-square rounded-xl border-2 flex flex-col items-center justify-center gap-1 shadow-sm transition-transform hover:-translate-y-1 ${tile.bg}`}
                 >
-                  <span className="font-display font-extrabold text-lg leading-none">
-                    {tile.code}
-                  </span>
-                  <span className="text-[11px] font-medium mt-1 opacity-85">{tile.label}</span>
+                  {tile.icon}
+                  <span className="text-[11px] font-medium opacity-90">{tile.label}</span>
                 </div>
               ))}
             </div>
