@@ -48,6 +48,7 @@ export function CustomCursor() {
       ring.style.borderRadius = '9999px';
       ring.style.backgroundColor = 'transparent';
       ring.style.borderWidth = '1.5px';
+      ring.style.mixBlendMode = 'difference';
       label.textContent = '';
       label.style.opacity = '0';
       ringScale.set(1);
@@ -80,8 +81,9 @@ export function CustomCursor() {
         ring.style.width = '68px';
         ring.style.height = '68px';
         ring.style.borderRadius = '9999px';
-        ring.style.backgroundColor = 'rgba(187, 8, 11, 0.9)';
+        ring.style.backgroundColor = 'rgba(187, 8, 11, 0.94)';
         ring.style.borderWidth = '1.5px';
+        ring.style.mixBlendMode = 'normal';
         label.textContent = text;
         label.style.opacity = text ? '1' : '0';
         ringScale.set(1);

@@ -117,12 +117,19 @@ export function SplitHeading({
   return (
     <Tag className={className}>
       {words.map((word, idx) => (
-        <span key={`${word}-${idx}`} className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0">
+        <motion.span
+          key={`${word}-${idx}`}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.01 }}
+          className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0"
+        >
           <motion.span
             className="inline-block"
-            initial={{ y: '105%', opacity: 0 }}
-            whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: true, amount: 0.05 }}
+            variants={{
+              hidden: { y: '105%', opacity: 0 },
+              visible: { y: '0%', opacity: 1 },
+            }}
             transition={{
               duration: 0.48,
               delay: idx * 0.055,
@@ -131,7 +138,7 @@ export function SplitHeading({
           >
             {word}
           </motion.span>
-        </span>
+        </motion.span>
       ))}
     </Tag>
   );
