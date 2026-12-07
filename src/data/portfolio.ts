@@ -227,16 +227,16 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://vidhyapath-m17x.vercel.app',
   },
   {
-    id: 'guardian-ai',
-    title: 'Guardian AI',
-    tagline: 'Real-Time Security Oversight & Anomaly Dashboard',
+    id: 'sunshift',
+    title: 'SUNSHIFT: Dead District',
+    tagline: '3D Action Survival Game · GitHub Game Off 2026',
     description:
-      'Intelligent security oversight platform with real-time anomaly detection, incident alerts, and live telemetry dashboards.',
-    category: 'Security & Systems',
-    stack: ['TypeScript', 'React', 'Vercel'],
-    githubUrl: 'https://github.com/yashpatadiya1724-cmyk/guardian-ai',
-    liveUrl: 'https://guardian-ai-eosin.vercel.app',
+      '3D action survival game built for GitHub Game Off 2026 (Theme: SHIFT), featuring real-time WebGL combat, dynamic lighting shifts, and survival mechanics.',
+    category: 'Full-Stack & B2B',
+    stack: ['JavaScript', 'Three.js', 'WebGL', 'Game Dev'],
+    githubUrl: 'https://github.com/yashpatadiya1724-cmyk/sunshift-dead-district',
     stars: 1,
+    highlight: 'Game Off 2026',
   },
 ];
 
