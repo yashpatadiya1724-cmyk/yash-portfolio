@@ -229,7 +229,7 @@ export function Hero() {
                         <img
                           src="/yash-coin-photo.jpg"
                           alt="Yash Patadiya Black & White Portrait"
-                          className="w-full h-full object-cover object-[52%_34%] scale-[1.85] grayscale contrast-115 pointer-events-none"
+                          className="w-full h-full object-cover object-center grayscale contrast-115 pointer-events-none"
                         />
                       </div>
                     </div>
