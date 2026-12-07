@@ -216,7 +216,7 @@ export function Hero() {
                     </div>
                   </div>
 
-                  {/* Back Face: Yash Black & White Portrait */}
+                  {/* Back Face: Yash Black & White Portrait (zoomed & centered on face) */}
                   <div
                     style={{
                       backfaceVisibility: 'hidden',
@@ -225,11 +225,13 @@ export function Hero() {
                     className="absolute inset-0 p-[3px] rounded-full bg-gradient-to-tr from-[var(--dark-bg)] via-[#404040] to-[var(--accent)] shadow-xl shadow-black/25"
                   >
                     <div className="w-full h-full p-[3px] rounded-full bg-[var(--bg)]">
-                      <img
-                        src="/yash-coin-photo.jpg"
-                        alt="Yash Patadiya Black & White Portrait"
-                        className="w-full h-full rounded-full object-cover object-top grayscale contrast-115 pointer-events-none"
-                      />
+                      <div className="w-full h-full rounded-full overflow-hidden">
+                        <img
+                          src="/yash-coin-photo.jpg"
+                          alt="Yash Patadiya Black & White Portrait"
+                          className="w-full h-full object-cover object-[52%_34%] scale-[1.85] grayscale contrast-115 pointer-events-none"
+                        />
+                      </div>
                     </div>
                   </div>
                 </motion.div>
