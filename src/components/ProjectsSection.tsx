@@ -6,7 +6,8 @@ import {
   useReducedMotion,
   useSpring,
 } from 'framer-motion';
-import { ExternalLink, Github, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ExternalLink, Github, Star } from 'lucide-react';
 import { PROJECTS, type Project } from '../data/portfolio';
 import { MarqueeStrip, SelectionBox } from './DesignMotifs';
 import { Reveal, SplitHeading } from './Reveal';
@@ -83,7 +84,9 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
 
         <h3 className="font-display font-bold text-xl text-[var(--text-on-dark)] group-hover:underline underline-offset-4 transition-all">
-          {project.title}
+          <Link to={`/projects/${project.slug}`} className="hover:text-[var(--accent)] transition-colors">
+            {project.title}
+          </Link>
         </h3>
         <p className="text-xs font-medium text-[var(--text-muted-on-dark)] mt-1 mb-3">
           {project.tagline}
@@ -105,28 +108,37 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        <div className="pt-3 border-t border-[var(--border-dark)] flex items-center gap-4">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="arrow-slide-group inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-on-dark)] hover:text-[var(--accent)] transition-colors"
-          >
-            <Github className="w-3.5 h-3.5" />
-            GitHub
-            <ExternalLink className="w-3 h-3 arrow-slide-icon opacity-70" />
-          </a>
-          {project.liveUrl && (
+        <div className="pt-3 border-t border-[var(--border-dark)] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-4">
             <a
-              href={project.liveUrl}
+              href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="arrow-slide-group inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent)] hover:text-white transition-colors"
+              className="arrow-slide-group inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--text-on-dark)] hover:text-[var(--accent)] transition-colors"
             >
-              Live
-              <ExternalLink className="w-3.5 h-3.5 arrow-slide-icon" />
+              <Github className="w-3.5 h-3.5" />
+              GitHub
+              <ExternalLink className="w-3 h-3 arrow-slide-icon opacity-70" />
             </a>
-          )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="arrow-slide-group inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--accent)] hover:text-white transition-colors"
+              >
+                Live
+                <ExternalLink className="w-3.5 h-3.5 arrow-slide-icon" />
+              </a>
+            )}
+          </div>
+          <Link
+            to={`/projects/${project.slug}`}
+            className="arrow-slide-group inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted-on-dark)] hover:text-[var(--text-on-dark)] transition-colors"
+          >
+            Case study
+            <ArrowRight className="w-3 h-3 arrow-slide-icon" />
+          </Link>
         </div>
       </div>
     </motion.article>

@@ -1,5 +1,7 @@
+import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, Download, Github, Globe, Linkedin, Mail, Youtube } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
+import { trackEvent } from '../seo/analytics';
 import { GeometricTrio } from './DesignMotifs';
 import { Reveal, SplitHeading } from './Reveal';
 
@@ -26,6 +28,7 @@ export function ContactSection() {
             {/* Primary Email CTA */}
             <a
               href={`mailto:${PROFILE.email}`}
+              onClick={() => trackEvent('Email me', { location: 'footer' })}
               data-magnetic
               className="btn-shine mt-8 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm shadow-lg shadow-black/15 transition-colors"
             >
@@ -40,6 +43,7 @@ export function ContactSection() {
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackEvent('LinkedIn click', { location: 'footer' })}
                   className="arrow-slide-group inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors"
                 >
                   <Linkedin className="w-4 h-4" />
@@ -82,11 +86,37 @@ export function ContactSection() {
                 <a
                   href="/Yash_Patadiya_Resume.pdf"
                   download="Yash_Patadiya_Resume.pdf"
+                  onClick={() => trackEvent('Resume download', { location: 'footer' })}
                   className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline font-semibold transition-colors"
                 >
                   <Download className="w-4 h-4" />
                   Resume PDF
                 </a>
+                <Link
+                  to="/hire"
+                  onClick={() => trackEvent('Hire me', { location: 'footer' })}
+                  className="text-[var(--text)] hover:text-[var(--accent)] font-semibold transition-colors"
+                >
+                  Hire Yash Patadiya
+                </Link>
+                <Link
+                  to="/about"
+                  className="text-[var(--text)] hover:text-[var(--accent)] font-semibold transition-colors"
+                >
+                  About Yash Patadiya
+                </Link>
+                <Link
+                  to="/projects/ciphernest-v2"
+                  className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                >
+                  CipherNest v2
+                </Link>
+                <Link
+                  to="/projects/mansitra-ai"
+                  className="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                >
+                  Mansitra AI
+                </Link>
                 <a
                   href="#top"
                   className="inline-flex items-center gap-1 text-[var(--text)] hover:text-[var(--accent)] font-semibold transition-colors"

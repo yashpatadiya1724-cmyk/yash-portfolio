@@ -86,8 +86,11 @@ export function AboutSection() {
           <Reveal variant="fade-left" className="lg:col-span-3 flex flex-col items-start gap-4">
             <SelectionBox padding="p-2" className="bg-[var(--dark-bg)]">
               <img
-                src="/mascot-logo.png"
-                alt="Yash Mascot"
+                src={PROFILE.mascot}
+                alt="Yash Patadiya, full-stack and AI engineer, founder of Mansitra"
+                width={144}
+                height={144}
+                loading="lazy"
                 className="w-36 h-36 object-cover grayscale contrast-125"
               />
             </SelectionBox>
@@ -105,10 +108,15 @@ export function AboutSection() {
                 className="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mb-3"
               />
               <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
-                <strong className="text-[var(--text)]">I&apos;m a BCA student and full-stack developer</strong>{' '}
-                who builds web apps, AI companions, and security tooling. Lately I&apos;ve been
-                shipping projects in Python, TypeScript, and Rust—learning best by building from
-                scratch and testing how systems break.
+                <strong className="text-[var(--text)]">
+                  Full-stack developer in India, AI developer, and Founder of Mansitra
+                </strong>{' '}
+                (Web Developer at Udaan Works), based in Gandhinagar / Ahmedabad, Gujarat. I build
+                MVP development for startups, AI products, and cybersecurity tools with Next.js /
+                React / Node.js / FastAPI, TypeScript, Python, and Rust.
+              </p>
+              <p className="mt-3 text-xs font-medium uppercase tracking-wider text-[var(--accent)]">
+                {PROFILE.availability}
               </p>
             </div>
 
@@ -233,7 +241,10 @@ export function AboutSection() {
             <div className="bg-[var(--bg)] p-1 clip-jagged-sticker">
               <img
                 src={PROFILE.photo}
-                alt={PROFILE.name}
+                alt="Yash Patadiya, full-stack and AI engineer, founder of Mansitra"
+                width={256}
+                height={320}
+                loading="lazy"
                 className="w-52 h-64 sm:w-64 sm:h-80 object-cover object-top clip-jagged-sticker grayscale contrast-110"
               />
             </div>

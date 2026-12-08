@@ -7,7 +7,10 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Download } from 'lucide-react';
+import { PROFILE } from '../data/portfolio';
+import { trackEvent } from '../seo/analytics';
 import { GeometricTrio } from './DesignMotifs';
 
 export function Hero() {
@@ -113,21 +116,24 @@ export function Hero() {
       {/* Top Corner Technical Metadata */}
       <div className="max-w-6xl mx-auto w-full px-5 sm:px-8 flex items-center justify-between text-xs font-medium uppercase tracking-[0.18em] text-[var(--text-muted)]">
         <motion.span
-          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -12 }}
-          animate={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0 }}
-          transition={{ duration: 0.45 }}
+          initial={false}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.35 }}
         >
           DEVELOPER / ARCHITECT
         </motion.span>
         <motion.span
-          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: 12 }}
-          animate={prefersReduced ? { opacity: 1 } : { opacity: 1, x: 0 }}
-          transition={{ duration: 0.45 }}
+          initial={false}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.35 }}
           className="text-[var(--accent)] font-bold"
         >
           2026
         </motion.span>
       </div>
+
+      {/* Single H1 for semantic hierarchy without altering visual hero wordmark */}
+      <h1 className="sr-only">{PROFILE.byline}</h1>
 
       {/* Center Mega Wordmark: PORTF [3D COIN] LIO */}
       <motion.div
@@ -139,9 +145,9 @@ export function Hero() {
         className="max-w-6xl mx-auto w-full px-5 sm:px-8 my-auto py-12 flex flex-col items-center will-change-transform"
       >
         <motion.div
-          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
-          animate={prefersReduced ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
+          initial={false}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
           className="relative flex flex-wrap items-center justify-center gap-2 sm:gap-3 select-none"
         >
           <span className="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] tracking-tight leading-none text-[var(--text)]">
@@ -209,8 +215,12 @@ export function Hero() {
                   >
                     <div className="w-full h-full p-[3px] rounded-full bg-[var(--bg)]">
                       <img
-                        src="/mascot-logo.png"
-                        alt="Yash Patadiya Camera-Eye Mascot"
+                        src={PROFILE.mascot}
+                        alt="Yash Patadiya, full-stack and AI engineer, founder of Mansitra"
+                        width={132}
+                        height={132}
+                        fetchPriority="high"
+                        decoding="async"
                         className="w-full h-full rounded-full object-cover grayscale contrast-125 pointer-events-none"
                       />
                     </div>
@@ -227,8 +237,12 @@ export function Hero() {
                     <div className="w-full h-full p-[3px] rounded-full bg-[var(--bg)]">
                       <div className="w-full h-full rounded-full overflow-hidden">
                         <img
-                          src="/yash-coin-photo.jpg"
-                          alt="Yash Patadiya Black & White Portrait"
+                          src={PROFILE.coinPhoto}
+                          alt="Yash Patadiya, full-stack and AI engineer, founder of Mansitra"
+                          width={132}
+                          height={132}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-center grayscale contrast-115 pointer-events-none"
                         />
                       </div>
@@ -277,47 +291,34 @@ export function Hero() {
           </span>
         </div>
 
-        <motion.p
-          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
-          animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="mt-16 sm:mt-20 text-center text-sm sm:text-base text-[var(--text-muted)] max-w-xl font-medium"
-        >
-          Founder &amp; CEO at <span className="text-[var(--accent)] font-semibold">Mansitra</span> ·
-          Web Developer at <span className="font-semibold text-[var(--text)]">Udaan Works</span> ·
-          Building AI Systems, Web Apps &amp; Security Tooling.
-        </motion.p>
+        <p className="mt-16 sm:mt-20 text-center text-sm sm:text-base text-[var(--text-muted)] max-w-xl font-medium">
+          {PROFILE.disambiguationBio} Building MVPs, AI products, and security tools.
+        </p>
 
-        <motion.div
-          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
-          animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.32 }}
-          className="mt-6 flex flex-wrap items-center justify-center gap-3"
-        >
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
             href="/Yash_Patadiya_Resume.pdf"
             download="Yash_Patadiya_Resume.pdf"
             data-magnetic
+            onClick={() => trackEvent('Resume download', { source: 'hero' })}
             className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[var(--dark-bg)] text-[var(--text-on-dark)] hover:bg-[var(--accent)] hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-md shadow-black/15"
           >
             <Download className="w-3.5 h-3.5" />
             Download Resume
           </a>
-          <a
-            href="#projects"
+          <Link
+            to="/hire"
             data-magnetic
+            onClick={() => trackEvent('Hire me', { source: 'hero' })}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-xs font-semibold uppercase tracking-wider transition-colors"
           >
-            View Projects
-          </a>
-        </motion.div>
+            Hire me
+          </Link>
+        </div>
       </motion.div>
 
       {/* Bottom 3-Icon Geometric Cluster */}
       <motion.div
-        initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
-        animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.35 }}
         style={prefersReduced ? undefined : { opacity: scrollHintOpacity }}
         className="max-w-6xl mx-auto w-full px-5 sm:px-8 flex flex-col items-center gap-3"
       >

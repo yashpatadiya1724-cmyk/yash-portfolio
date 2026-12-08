@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import { trackEvent } from '../seo/analytics';
 
 const NAV_LINKS = [
   { id: 'about', label: 'About', href: '#about' },
@@ -31,11 +33,6 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-    if (sections.length === 0) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -47,8 +44,34 @@ export function Navbar() {
       { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
     );
 
-    for (const sec of sections) observer.observe(sec);
-    return () => observer.disconnect();
+    const observed = new Set<Element>();
+    let mutationObserver: MutationObserver | null = null;
+
+    const observeSections = () => {
+      for (const link of NAV_LINKS) {
+        const el = document.getElementById(link.id);
+        if (el && !observed.has(el)) {
+          observer.observe(el);
+          observed.add(el);
+        }
+      }
+      if (observed.size === NAV_LINKS.length && mutationObserver) {
+        mutationObserver.disconnect();
+        mutationObserver = null;
+      }
+    };
+
+    observeSections();
+
+    if (observed.size < NAV_LINKS.length) {
+      mutationObserver = new MutationObserver(observeSections);
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    }
+
+    return () => {
+      observer.disconnect();
+      mutationObserver?.disconnect();
+    };
   }, []);
 
   return (
@@ -70,8 +93,10 @@ export function Navbar() {
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-15 flex items-center justify-between">
           <a href="#top" className="flex items-center gap-2.5 group">
             <img
-              src="/mascot-logo.png"
-              alt="Yash Mascot Logo"
+              src="/mascot-logo.webp"
+              alt="Yash Patadiya, full-stack and AI engineer, founder of Mansitra"
+              width={32}
+              height={32}
               className="w-8 h-8 rounded-md object-cover border border-[var(--border)] grayscale contrast-125"
             />
             <span className="font-display font-extrabold tracking-tight text-sm sm:text-base uppercase">
@@ -107,13 +132,24 @@ export function Navbar() {
                 </a>
               );
             })}
-            <a
-              href="#contact"
+            <Link
+              to="/about"
+              className={`relative nav-underline-hover px-3 py-1.5 text-xs font-medium uppercase tracking-wider rounded-md transition-colors ${
+                scrolled
+                  ? 'text-[var(--text-muted-on-dark)] hover:text-white'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+              }`}
+            >
+              Bio
+            </Link>
+            <Link
+              to="/hire"
               data-magnetic
+              onClick={() => trackEvent('Hire me', { source: 'navbar' })}
               className="btn-shine ml-2 px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-md bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] transition-colors"
             >
-              Contact
-            </a>
+              Hire me
+            </Link>
           </nav>
 
           <button
@@ -146,13 +182,23 @@ export function Navbar() {
                 {item.label}
               </a>
             ))}
-            <a
-              href="#contact"
+            <Link
+              to="/about"
               onClick={() => setMobileOpen(false)}
+              className="block px-3 py-2 rounded-md text-xs font-medium uppercase tracking-wider text-[var(--text-muted-on-dark)] hover:bg-white/10 hover:text-white"
+            >
+              Bio
+            </Link>
+            <Link
+              to="/hire"
+              onClick={() => {
+                setMobileOpen(false);
+                trackEvent('Hire me', { source: 'mobile_navbar' });
+              }}
               className="block px-3 py-2 rounded-md text-xs uppercase tracking-wider bg-[var(--accent)] text-white font-semibold text-center mt-2"
             >
-              Contact
-            </a>
+              Hire me
+            </Link>
           </motion.div>
         )}
       </header>
