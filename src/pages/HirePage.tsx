@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Download, Linkedin, Mail } from 'lucide-react';
-import { PROFILE, PROJECTS, SKILL_GROUPS } from '../data/portfolio';
+import { FAQS, PROFILE, PROJECTS, SKILL_GROUPS } from '../data/portfolio';
+import { FaqSection } from '../components/FaqSection';
 import { SeoHead } from '../components/SeoHead';
 import { SITE_URL } from '../seo/config';
 import { buildHireJsonLd } from '../seo/schemas';
@@ -225,6 +226,8 @@ export function HirePage() {
             ))}
           </div>
         </section>
+
+        <FaqSection items={FAQS.filter((f) => f.pages.includes('hire'))} title="Hiring FAQ" />
       </main>
 
       <footer className="border-t border-[var(--border)] py-8 text-center text-xs text-[var(--text-muted)]">

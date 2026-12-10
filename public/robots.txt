@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://yash-portfolio-puce-one.vercel.app/sitemap.xml

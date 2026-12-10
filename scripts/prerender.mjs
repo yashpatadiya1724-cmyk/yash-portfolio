@@ -36,6 +36,26 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
+function buildFaqNode(FAQS, page, url) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    url,
+    mainEntity: FAQS.filter((f) => f.pages.includes(page)).map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+}
+
+function buildFaqHtml(FAQS, page, heading) {
+  const items = FAQS.filter((f) => f.pages.includes(page))
+    .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+    .join('\n');
+  return `<section aria-label="${escapeHtml(heading)}"><h2>${escapeHtml(heading)}</h2><dl>${items}</dl></section>`;
+}
+
 function getSharedIds() {
   return {
     personId: `${SITE_URL}/#person`,
@@ -55,7 +75,6 @@ function buildPersonNode(PROFILE) {
     description: PROFILE.disambiguationBio,
     jobTitle: 'Full-Stack, AI & Security Engineer, Founder of Mansitra',
     email: `mailto:${PROFILE.email}`,
-    telephone: '+91-9662572826',
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/yash-photo.webp`,
     address: {
@@ -123,7 +142,7 @@ function buildOrganizationNodes(PROFILE) {
   ];
 }
 
-function buildHomeJsonLd(PROFILE) {
+function buildHomeJsonLd(PROFILE, PROJECTS) {
   const { personId, websiteId } = getSharedIds();
   return {
     '@context': 'https://schema.org',
@@ -141,16 +160,28 @@ function buildHomeJsonLd(PROFILE) {
         '@id': `${SITE_URL}/#profilepage`,
         url: `${SITE_URL}/`,
         name: 'Yash Patadiya | Full-Stack & AI Engineer, Founder of Mansitra',
+        dateModified: BUILD_DATE,
         isPartOf: { '@id': websiteId },
         mainEntity: { '@id': personId },
       },
       buildPersonNode(PROFILE),
+      {
+        '@type': 'ItemList',
+        '@id': `${SITE_URL}/#projects`,
+        name: 'Projects by Yash Patadiya',
+        itemListElement: PROJECTS.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.title,
+          url: `${SITE_URL}/projects/${p.slug}`,
+        })),
+      },
       ...buildOrganizationNodes(PROFILE),
     ],
   };
 }
 
-function buildAboutJsonLd(PROFILE) {
+function buildAboutJsonLd(PROFILE, FAQS) {
   const { personId, websiteId } = getSharedIds();
   return {
     '@context': 'https://schema.org',
@@ -160,11 +191,13 @@ function buildAboutJsonLd(PROFILE) {
         '@id': `${SITE_URL}/about#profilepage`,
         url: `${SITE_URL}/about`,
         name: 'About Yash Patadiya | Full-Stack & AI Engineer, Founder of Mansitra',
+        dateModified: BUILD_DATE,
         isPartOf: { '@id': websiteId },
         mainEntity: { '@id': personId },
       },
       buildPersonNode(PROFILE),
       ...buildOrganizationNodes(PROFILE),
+      buildFaqNode(FAQS, 'about', `${SITE_URL}/about`),
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -176,7 +209,7 @@ function buildAboutJsonLd(PROFILE) {
   };
 }
 
-function buildHireJsonLd(PROFILE) {
+function buildHireJsonLd(PROFILE, FAQS) {
   const { personId } = getSharedIds();
   return {
     '@context': 'https://schema.org',
@@ -198,6 +231,7 @@ function buildHireJsonLd(PROFILE) {
           'Backend APIs with Node.js and FastAPI',
         ],
       },
+      buildFaqNode(FAQS, 'hire', `${SITE_URL}/hire`),
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -345,7 +379,7 @@ function buildProjectBody(project, PROJECTS, PROFILE) {
   `.trim();
 }
 
-function buildHireBody(PROFILE, PROJECTS) {
+function buildHireBody(PROFILE, PROJECTS, FAQS) {
   const featured = ['ciphernest-v2', 'mansitra-ai', 'mediq-opd']
     .map((slug) => PROJECTS.find((p) => p.slug === slug))
     .filter(Boolean)
@@ -385,11 +419,12 @@ function buildHireBody(PROFILE, PROJECTS) {
         <a href="/Yash_Patadiya_Resume.pdf">Download resume</a> ·
         <a href="${escapeHtml(PROFILE.linkedin)}">LinkedIn</a>
       </p>
+      ${buildFaqHtml(FAQS, 'hire', 'Hiring FAQ')}
     </main>
   `.trim();
 }
 
-function buildAboutBody(PROFILE, EXPERIENCES, EDUCATION, PROJECTS) {
+function buildAboutBody(PROFILE, EXPERIENCES, EDUCATION, PROJECTS, FAQS) {
   const expItems = EXPERIENCES.map(
     (e) => `<li><strong>${escapeHtml(e.role)}</strong> — ${escapeHtml(e.company)} (${escapeHtml(e.period)}): ${escapeHtml(e.description)}</li>`
   ).join('\n');
@@ -411,6 +446,19 @@ function buildAboutBody(PROFILE, EXPERIENCES, EDUCATION, PROJECTS) {
       <h1>Yash Patadiya — Full-Stack &amp; AI Engineer, Founder of Mansitra</h1>
       <p>${escapeHtml(PROFILE.disambiguationBio)}</p>
       <p>${escapeHtml(PROFILE.headline)} ${escapeHtml(PROFILE.subheadline)}</p>
+      <h2>Quick facts</h2>
+      <dl>
+        <dt>Name</dt><dd>${escapeHtml(PROFILE.name)}</dd>
+        <dt>Role</dt><dd>Full-stack, AI and security engineer</dd>
+        <dt>Founder of</dt><dd>Mansitra (AI mental wellness companion for Indian students)</dd>
+        <dt>Works at</dt><dd>Udaan Works (Web Developer)</dd>
+        <dt>Based in</dt><dd>${escapeHtml(PROFILE.location)}</dd>
+        <dt>Education</dt><dd>${escapeHtml(EDUCATION[0].degree)}, ${escapeHtml(EDUCATION[0].institution)}</dd>
+        <dt>Main languages</dt><dd>Python, TypeScript, JavaScript, Rust</dd>
+        <dt>Spoken languages</dt><dd>English, Hindi, Gujarati</dd>
+        <dt>Availability</dt><dd>${escapeHtml(PROFILE.availability)}</dd>
+        <dt>Contact</dt><dd>${escapeHtml(PROFILE.email)}</dd>
+      </dl>
       <h2>Experience</h2>
       <ul>${expItems}</ul>
       <h2>Education</h2>
@@ -425,6 +473,7 @@ function buildAboutBody(PROFILE, EXPERIENCES, EDUCATION, PROJECTS) {
         <li><a href="${escapeHtml(PROFILE.youtube)}">YouTube</a></li>
         <li><a href="${escapeHtml(PROFILE.devto)}">Dev.to</a></li>
       </ul>
+      ${buildFaqHtml(FAQS, 'about', 'Frequently asked questions')}
     </main>
   `.trim();
 }
@@ -481,7 +530,7 @@ function renderHtml(template, { title, description, canonicalUrl, ogType, jsonLd
   const jsonLdScript = `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
   html = html.replace('</head>', `  ${jsonLdScript}\n  </head>`);
 
-  const rootReplacement = `<div id="root">${bodyHtml}</div>\n    <noscript>${bodyHtml}</noscript>`;
+  const rootReplacement = `<div id="root">${bodyHtml}</div>`;
   html = html.replace('<div id="root"></div>', rootReplacement);
 
   return html;
@@ -494,13 +543,236 @@ function writeRouteFile(routePath, html) {
   fs.writeFileSync(outPath, html, 'utf8');
 }
 
+// ---------------------------------------------------------------------------
+// AEO / GEO files: robots.txt (AI crawlers allowed), llms.txt, llms-full.txt and
+// a Markdown mirror of every page. All generated from src/data/portfolio.ts.
+// ---------------------------------------------------------------------------
+const AI_CRAWLERS = [
+  'GPTBot',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'anthropic-ai',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Google-Extended',
+  'Applebot-Extended',
+  'Bingbot',
+  'DuckAssistBot',
+  'CCBot',
+];
+
+function writeText(relPath, content) {
+  const outPath = path.join(DIST_DIR, relPath);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, content.endsWith('\n') ? content : `${content}\n`, 'utf8');
+}
+
+function mdProject(project, level = 1) {
+  const h = (n) => '#'.repeat(level + n);
+  const lines = [
+    `${h(0)} ${project.title} by Yash Patadiya`,
+    '',
+    `> ${project.tagline}`,
+    '',
+    `- Page: ${SITE_URL}/projects/${project.slug}`,
+    `- Category: ${project.category}`,
+    `- Source code: ${project.githubUrl}`,
+  ];
+  if (project.liveUrl) lines.push(`- Live: ${project.liveUrl}`);
+  lines.push(`- Stack: ${project.stack.join(', ')}`, '');
+  lines.push(`${h(1)} Overview`, '', project.description, '');
+  lines.push(`${h(1)} Problem`, '', project.problem, '');
+  lines.push(`${h(1)} What was built`, '', project.built, '');
+  lines.push(`${h(1)} Key features`, '', ...project.features.map((f) => `- ${f}`), '');
+  lines.push(`${h(1)} Tech stack and why`, '', project.stackReason, '');
+  lines.push(`${h(1)} Role`, '', project.role, '');
+  if (project.metricsNote) lines.push(`${h(1)} Results`, '', project.metricsNote, '');
+  return lines.join('\n');
+}
+
+function mdFaq(FAQS, page, level = 2) {
+  const h = '#'.repeat(level);
+  return FAQS.filter((f) => f.pages.includes(page))
+    .map((f) => `${h} ${f.question}\n\n${f.answer}\n`)
+    .join('\n');
+}
+
+function mdProfileLinks(PROFILE) {
+  return [
+    `- Portfolio: ${SITE_URL}/`,
+    `- GitHub: ${PROFILE.github}`,
+    `- LinkedIn: ${PROFILE.linkedin}`,
+    `- dev.to: ${PROFILE.devto}`,
+    `- YouTube: ${PROFILE.youtube}`,
+    `- Mansitra: ${PROFILE.website}`,
+    `- Email: ${PROFILE.email}`,
+    `- Resume (PDF): ${SITE_URL}/Yash_Patadiya_Resume.pdf`,
+  ].join('\n');
+}
+
+function mdAbout({ PROFILE, EXPERIENCES, EDUCATION, FAQS, PROJECTS }) {
+  return [
+    '# About Yash Patadiya',
+    '',
+    `> ${PROFILE.disambiguationBio}`,
+    '',
+    `${PROFILE.headline} ${PROFILE.subheadline}`,
+    '',
+    '## Quick facts',
+    '',
+    `- Name: ${PROFILE.name}`,
+    '- Role: Full-stack, AI and security engineer',
+    '- Founder of: Mansitra (AI mental wellness companion for Indian students)',
+    '- Works at: Udaan Works (Web Developer)',
+    `- Based in: ${PROFILE.location}`,
+    `- Education: ${EDUCATION[0].degree}, ${EDUCATION[0].institution}`,
+    '- Main languages: Python, TypeScript, JavaScript, Rust',
+    '- Spoken languages: English, Hindi, Gujarati',
+    `- Availability: ${PROFILE.availability}`,
+    '',
+    '## Experience',
+    '',
+    ...EXPERIENCES.map((e) => `- **${e.role}**, ${e.company} (${e.period}): ${e.description}`),
+    '',
+    '## Education',
+    '',
+    ...EDUCATION.map((e) => `- **${e.degree}**, ${e.institution} (${e.period})`),
+    '',
+    '## Projects',
+    '',
+    ...PROJECTS.map((p) => `- [${p.title}](${SITE_URL}/projects/${p.slug}.md): ${p.tagline}`),
+    '',
+    '## Official profiles',
+    '',
+    mdProfileLinks(PROFILE),
+    '',
+    '## FAQ',
+    '',
+    mdFaq(FAQS, 'about', 3),
+  ].join('\n');
+}
+
+function mdHire({ PROFILE, FAQS, PROJECTS }) {
+  const featured = ['ciphernest-v2', 'mansitra-ai', 'opsdesk']
+    .map((slug) => PROJECTS.find((p) => p.slug === slug))
+    .filter(Boolean);
+  return [
+    '# Hire Yash Patadiya',
+    '',
+    '> Full-stack, AI and security developer in Gujarat, India. MVPs, AI products and security tools for startups.',
+    '',
+    PROFILE.availability,
+    '',
+    '## What he builds for clients',
+    '',
+    '- MVP and full-stack web apps (React, Next.js, TypeScript, Node.js, FastAPI)',
+    '- AI chatbots and LLM integrations (Gemini, Groq, OpenAI)',
+    '- Cybersecurity tooling and dashboards',
+    '- Backend APIs and systems tooling (FastAPI, Express, Docker, Rust, Python)',
+    '',
+    '## Case studies',
+    '',
+    ...featured.map((p) => `- [${p.title}](${SITE_URL}/projects/${p.slug}.md): ${p.tagline}`),
+    '',
+    '## Contact',
+    '',
+    mdProfileLinks(PROFILE),
+    '',
+    '## FAQ',
+    '',
+    mdFaq(FAQS, 'hire', 3),
+  ].join('\n');
+}
+
+function writeAiFiles({ PROFILE, PROJECTS, EXPERIENCES, EDUCATION, FAQS, SKILL_GROUPS }) {
+  // robots.txt: everything allowed, AI search/assistant crawlers named explicitly.
+  const robots = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    '# AI search engines and assistants may read and cite this site.',
+    ...AI_CRAWLERS.map((bot) => `User-agent: ${bot}`),
+    'Allow: /',
+    '',
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
+    '',
+  ].join('\n');
+  writeText('robots.txt', robots);
+
+  const ctx = { PROFILE, PROJECTS, EXPERIENCES, EDUCATION, FAQS };
+
+  // Markdown mirrors of each page (linked from llms.txt).
+  writeText('about.md', mdAbout(ctx));
+  writeText('hire.md', mdHire(ctx));
+  for (const p of PROJECTS) writeText(`projects/${p.slug}.md`, mdProject(p));
+
+  // llms.txt (llmstxt.org format): short map of the site for LLMs.
+  const llms = [
+    `# ${PROFILE.name}`,
+    '',
+    `> ${PROFILE.disambiguationBio} ${PROFILE.availability}`,
+    '',
+    `This site is the official portfolio of ${PROFILE.name} (founder of Mansitra, Gujarat, India). ` +
+      'Other people share this name; the official profiles are listed below. ' +
+      `Last generated: ${BUILD_DATE}.`,
+    '',
+    '## Key pages',
+    '',
+    `- [About Yash Patadiya](${SITE_URL}/about.md): Biography, quick facts, experience, education and FAQ`,
+    `- [Hire Yash Patadiya](${SITE_URL}/hire.md): Services, process, case studies and hiring FAQ`,
+    '',
+    '## Projects',
+    '',
+    ...PROJECTS.map((p) => `- [${p.title}](${SITE_URL}/projects/${p.slug}.md): ${p.tagline}. ${p.description}`),
+    '',
+    '## Official profiles',
+    '',
+    mdProfileLinks(PROFILE),
+    '',
+    '## Optional',
+    '',
+    `- [Full site text in one file](${SITE_URL}/llms-full.txt): Everything above with full project case studies`,
+    `- [Sitemap](${SITE_URL}/sitemap.xml)`,
+    '',
+  ].join('\n');
+  writeText('llms.txt', llms);
+
+  // llms-full.txt: the whole site as one Markdown document.
+  const stack = SKILL_GROUPS.map((g) => `- **${g.title}:** ${g.items.join(', ')}`).join('\n');
+  const full = [
+    `# ${PROFILE.name} (full site text)`,
+    '',
+    `> ${PROFILE.disambiguationBio}`,
+    '',
+    `Generated: ${BUILD_DATE}. Canonical site: ${SITE_URL}/`,
+    '',
+    mdAbout(ctx).replace(/^# About Yash Patadiya\n\n> .*\n\n/, '## About\n\n'),
+    '',
+    '## Tech stack',
+    '',
+    stack,
+    '',
+    '# Projects',
+    '',
+    ...PROJECTS.map((p) => `${mdProject(p, 2)}\n---\n`),
+    '# Hiring',
+    '',
+    mdHire(ctx).replace(/^# Hire Yash Patadiya\n\n/, ''),
+    '',
+  ].join('\n');
+  writeText('llms-full.txt', full);
+}
+
 function main() {
   if (!fs.existsSync(TEMPLATE_HTML_PATH)) {
     throw new Error(`Missing build template at ${TEMPLATE_HTML_PATH}`);
   }
 
   const template = fs.readFileSync(TEMPLATE_HTML_PATH, 'utf8');
-  const { PROFILE, PROJECTS, EXPERIENCES, EDUCATION } = loadPortfolioData();
+  const { PROFILE, PROJECTS, EXPERIENCES, EDUCATION, FAQS, SKILL_GROUPS } = loadPortfolioData();
 
   const homeTitle = 'Yash Patadiya | Full-Stack & AI Engineer, Founder of Mansitra';
   const homeDescription =
@@ -515,7 +787,7 @@ function main() {
       ogType: 'website',
       priority: '1.0',
       changefreq: 'weekly',
-      jsonLd: buildHomeJsonLd(PROFILE),
+      jsonLd: buildHomeJsonLd(PROFILE, PROJECTS),
       bodyHtml: buildHomeBody(PROFILE, PROJECTS, EXPERIENCES, EDUCATION),
     },
     {
@@ -527,8 +799,8 @@ function main() {
       ogType: 'profile',
       priority: '0.9',
       changefreq: 'monthly',
-      jsonLd: buildAboutJsonLd(PROFILE),
-      bodyHtml: buildAboutBody(PROFILE, EXPERIENCES, EDUCATION, PROJECTS),
+      jsonLd: buildAboutJsonLd(PROFILE, FAQS),
+      bodyHtml: buildAboutBody(PROFILE, EXPERIENCES, EDUCATION, PROJECTS, FAQS),
     },
     {
       path: '/hire',
@@ -539,8 +811,8 @@ function main() {
       ogType: 'website',
       priority: '0.9',
       changefreq: 'monthly',
-      jsonLd: buildHireJsonLd(PROFILE),
-      bodyHtml: buildHireBody(PROFILE, PROJECTS),
+      jsonLd: buildHireJsonLd(PROFILE, FAQS),
+      bodyHtml: buildHireBody(PROFILE, PROJECTS, FAQS),
     },
     ...PROJECTS.map((project) => ({
       path: `/projects/${project.slug}`,
@@ -577,6 +849,8 @@ ${sitemapUrls}
 </urlset>
 `;
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+
+  writeAiFiles({ PROFILE, PROJECTS, EXPERIENCES, EDUCATION, FAQS, SKILL_GROUPS });
 
   console.log(`Prerendered ${routes.length} routes and generated dist/sitemap.xml (${routes.length} URLs).`);
 }

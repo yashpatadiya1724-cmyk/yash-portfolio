@@ -508,3 +508,77 @@ export const CERTIFICATES: CertificateItem[] = [
       'Active participant across university technical competitions, coding sprints, and campus innovation showcases.',
   },
 ];
+
+// ---------------------------------------------------------------------------
+// FAQ (Answer Engine Optimization). Every answer is built from the data above
+// so it can never drift from the rest of the site. Answers are written
+// "answer first" (the first sentence is a complete answer), because AI
+// assistants and search snippets usually quote that sentence.
+// ---------------------------------------------------------------------------
+export interface FaqItem {
+  question: string;
+  answer: string;
+  pages: Array<'about' | 'hire'>;
+}
+
+const projectTitles = PROJECTS.map((p) => p.title).join(', ');
+const ciphernest = PROJECTS.find((p) => p.slug === 'ciphernest-v2');
+const mansitraAi = PROJECTS.find((p) => p.slug === 'mansitra-ai');
+const coreStack = SKILL_GROUPS.filter((g) =>
+  ['Languages & Core', 'Frontend & Desktop', 'Backend & Data', 'AI & Cloud Tooling'].includes(g.title)
+)
+  .map((g) => `${g.title}: ${g.items.join(', ')}`)
+  .join('. ');
+
+export const FAQS: FaqItem[] = [
+  {
+    question: 'Who is Yash Patadiya?',
+    answer: `${PROFILE.disambiguationBio} He builds MVPs, AI products and cybersecurity tools in Python, TypeScript and Rust.`,
+    pages: ['about'],
+  },
+  {
+    question: 'Are there other people named Yash Patadiya?',
+    answer: `Yes, the name is shared by other people. This website is about Yash Patadiya, the full-stack and AI engineer and founder of Mansitra from Gujarat, India. His official profiles are GitHub (${PROFILE.github}), LinkedIn (${PROFILE.linkedin}), dev.to (${PROFILE.devto}), YouTube (${PROFILE.youtube}) and Mansitra (${PROFILE.website}).`,
+    pages: ['about'],
+  },
+  {
+    question: 'What does Yash Patadiya build?',
+    answer: `Yash Patadiya builds full-stack web apps and startup MVPs, AI products and chatbots, and cybersecurity tools. His projects include ${projectTitles}.`,
+    pages: ['about', 'hire'],
+  },
+  {
+    question: 'What is Mansitra?',
+    answer: `Mansitra is an AI HealthTech product studio founded by Yash Patadiya. Its product, Mansitra AI, is a 24/7 multilingual emotional companion that helps Indian students manage study stress and burnout with private mood tracking and self-care routines. It is live at ${PROFILE.website}.`,
+    pages: ['about'],
+  },
+  {
+    question: 'What is CipherNest v2?',
+    answer: `CipherNest v2 is a mobile-ready cybersecurity platform built by Yash Patadiya. ${ciphernest ? ciphernest.description : ''} Source code: ${ciphernest ? ciphernest.githubUrl : PROFILE.github}.`,
+    pages: ['about'],
+  },
+  {
+    question: 'What is Mansitra AI?',
+    answer: `Mansitra AI is a multilingual AI emotional companion built by Yash Patadiya for Indian students. ${mansitraAi ? mansitraAi.description : ''}`,
+    pages: ['about'],
+  },
+  {
+    question: 'Is Yash Patadiya available for freelance or full-time work?',
+    answer: `${PROFILE.availability} The fastest way to reach him is email at ${PROFILE.email}, or through LinkedIn at ${PROFILE.linkedin}.`,
+    pages: ['about', 'hire'],
+  },
+  {
+    question: 'What technologies does Yash Patadiya use?',
+    answer: `Yash Patadiya works mainly with Python, TypeScript, JavaScript and Rust, building with React, Next.js, Node.js, Express and FastAPI. ${coreStack}.`,
+    pages: ['about', 'hire'],
+  },
+  {
+    question: 'Where is Yash Patadiya based and how can I contact him?',
+    answer: `Yash Patadiya is based in ${PROFILE.location}. Contact him by email at ${PROFILE.email} or on LinkedIn at ${PROFILE.linkedin}. His resume is available as a PDF on this website.`,
+    pages: ['about', 'hire'],
+  },
+  {
+    question: 'Where can I see Yash Patadiya’s code?',
+    answer: `Yash Patadiya’s code is public on GitHub at ${PROFILE.github}, where he has 59+ public repositories. Each project on this website links to its own repository and, where one exists, a live demo.`,
+    pages: ['about', 'hire'],
+  },
+];
