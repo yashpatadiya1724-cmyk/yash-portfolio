@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, ExternalLink, Github, Globe, Linkedin, Youtube } from 'lucide-react';
-import { EDUCATION, EXPERIENCES, PROFILE, PROJECTS } from '../data/portfolio';
+import { EDUCATION, EXPERIENCES, FAQS, PROFILE, PROJECTS } from '../data/portfolio';
+import { FaqSection } from '../components/FaqSection';
 import { SeoHead } from '../components/SeoHead';
 import { SITE_URL } from '../seo/config';
 import { buildAboutJsonLd } from '../seo/schemas';
@@ -58,6 +59,35 @@ export function AboutPage() {
               Location: {PROFILE.location} · Languages: English, Hindi, Gujarati
             </p>
           </div>
+        </section>
+
+        {/* Quick facts: short, labelled, easy for people and AI assistants to quote */}
+        <section aria-labelledby="quick-facts-heading">
+          <h2 id="quick-facts-heading" className="font-display font-bold text-xl uppercase tracking-tight mb-4">
+            Quick facts
+          </h2>
+          <dl className="grid sm:grid-cols-[10rem_1fr] gap-x-6 gap-y-2 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-6 text-sm">
+            <dt className="font-semibold">Name</dt>
+            <dd className="text-[var(--text-muted)]">{PROFILE.name}</dd>
+            <dt className="font-semibold">Role</dt>
+            <dd className="text-[var(--text-muted)]">Full-stack, AI and security engineer</dd>
+            <dt className="font-semibold">Founder of</dt>
+            <dd className="text-[var(--text-muted)]">Mansitra (AI mental wellness companion for Indian students)</dd>
+            <dt className="font-semibold">Works at</dt>
+            <dd className="text-[var(--text-muted)]">Udaan Works (Web Developer)</dd>
+            <dt className="font-semibold">Based in</dt>
+            <dd className="text-[var(--text-muted)]">{PROFILE.location}</dd>
+            <dt className="font-semibold">Education</dt>
+            <dd className="text-[var(--text-muted)]">{EDUCATION[0].degree}, {EDUCATION[0].institution}</dd>
+            <dt className="font-semibold">Main languages</dt>
+            <dd className="text-[var(--text-muted)]">Python, TypeScript, JavaScript, Rust</dd>
+            <dt className="font-semibold">Spoken languages</dt>
+            <dd className="text-[var(--text-muted)]">English, Hindi, Gujarati</dd>
+            <dt className="font-semibold">Availability</dt>
+            <dd className="text-[var(--text-muted)]">{PROFILE.availability}</dd>
+            <dt className="font-semibold">Contact</dt>
+            <dd className="text-[var(--text-muted)]">{PROFILE.email}</dd>
+          </dl>
         </section>
 
         {/* Experience & Education */}
@@ -134,6 +164,8 @@ export function AboutPage() {
             ))}
           </div>
         </section>
+
+        <FaqSection items={FAQS.filter((f) => f.pages.includes('about'))} />
       </main>
     </div>
   );

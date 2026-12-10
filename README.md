@@ -67,3 +67,14 @@ npm run preview
 ## License
 
 MIT © 2026 [Yash Patadiya](https://github.com/yashpatadiya1724-cmyk)
+
+## SEO, AEO and GEO
+
+`npm run build` runs `scripts/prerender.mjs`, which writes everything search engines and AI assistants read, all generated from `src/data/portfolio.ts`:
+
+- static HTML with title, description, canonical, Open Graph and JSON-LD for every route (`/`, `/about`, `/hire`, `/projects/:slug`)
+- `sitemap.xml` and `robots.txt` (AI search crawlers such as GPTBot, ClaudeBot and PerplexityBot are allowed explicitly)
+- `llms.txt`, `llms-full.txt` and a Markdown copy of each page (`/about.md`, `/hire.md`, `/projects/:slug.md`)
+- a visible FAQ with matching `FAQPage` JSON-LD (edit `FAQS` in `src/data/portfolio.ts`)
+
+To change the domain, set `VITE_SITE_URL` in Vercel and redeploy; every URL above follows it.

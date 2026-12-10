@@ -9,7 +9,21 @@ import {
   SITE_URL,
   UDAAN_ID,
 } from './config';
+import { FAQS, PROJECTS } from '../data/portfolio';
 import type { Project } from '../data/portfolio';
+
+export function buildFaqNode(page: 'about' | 'hire', url: string) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    url,
+    mainEntity: FAQS.filter((f) => f.pages.includes(page)).map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+}
 
 export function buildPersonNode() {
   return {
@@ -23,7 +37,6 @@ export function buildPersonNode() {
     description:
       'Yash Patadiya is a full-stack and AI engineer from Gandhinagar, Gujarat, India, founder of Mansitra and web developer at Udaan Works.',
     email: 'mailto:yashpatadiya1724@gmail.com',
-    telephone: '+91-9662572826',
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/yash-photo.webp`,
     address: {
@@ -87,6 +100,17 @@ export function buildHomeJsonLd() {
       },
       buildPersonNode(),
       {
+        '@type': 'ItemList',
+        '@id': `${SITE_URL}/#projects`,
+        name: 'Projects by Yash Patadiya',
+        itemListElement: PROJECTS.map((p, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: p.title,
+          url: `${SITE_URL}/projects/${p.slug}`,
+        })),
+      },
+      {
         '@type': 'Organization',
         '@id': MANSITRA_ID,
         name: 'Mansitra',
@@ -118,6 +142,7 @@ export function buildAboutJsonLd() {
         mainEntity: { '@id': PERSON_ID },
       },
       buildPersonNode(),
+      buildFaqNode('about', `${SITE_URL}/about`),
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -147,6 +172,7 @@ export function buildHireJsonLd() {
           'Backend APIs & Systems Engineering',
         ],
       },
+      buildFaqNode('hire', `${SITE_URL}/hire`),
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
