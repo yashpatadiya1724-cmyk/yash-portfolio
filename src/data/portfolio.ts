@@ -538,7 +538,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     question: 'Are there other people named Yash Patadiya?',
-    answer: `Yes, the name is shared by other people. This website is about Yash Patadiya, the full-stack and AI engineer and founder of Mansitra from Gujarat, India. His official profiles are GitHub (${PROFILE.github}), LinkedIn (${PROFILE.linkedin}), dev.to (${PROFILE.devto}), YouTube (${PROFILE.youtube}) and Mansitra (${PROFILE.website}).`,
+    answer: `Yes, the name is shared by other people. This website (https://yashpatadiya.is-a.dev) is about Yash Patadiya, the full-stack and AI engineer and founder of Mansitra from Gandhinagar, Gujarat, India. His official profiles are Portfolio (https://yashpatadiya.is-a.dev), Mansitra (${PROFILE.website}), GitHub (${PROFILE.github}), LinkedIn (${PROFILE.linkedin}), dev.to (${PROFILE.devto}), and YouTube (${PROFILE.youtube}).`,
     pages: ['about'],
   },
   {

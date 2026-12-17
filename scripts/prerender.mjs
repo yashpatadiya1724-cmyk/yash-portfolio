@@ -8,7 +8,7 @@ const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const PORTFOLIO_TS_PATH = path.join(ROOT_DIR, 'src', 'data', 'portfolio.ts');
 const TEMPLATE_HTML_PATH = path.join(DIST_DIR, 'index.html');
 
-const SITE_URL = (process.env.VITE_SITE_URL || 'https://yash-portfolio-puce-one.vercel.app').replace(/\/+$/, '');
+const SITE_URL = (process.env.VITE_SITE_URL || 'https://yashpatadiya.is-a.dev').replace(/\/+$/, '');
 const OG_IMAGE_URL = `${SITE_URL}/og-preview-v2.png`;
 const BUILD_DATE = new Date().toISOString().slice(0, 10);
 
@@ -142,7 +142,7 @@ function buildOrganizationNodes(PROFILE) {
   ];
 }
 
-function buildHomeJsonLd(PROFILE, PROJECTS) {
+function buildHomeJsonLd(PROFILE, PROJECTS, FAQS) {
   const { personId, websiteId } = getSharedIds();
   return {
     '@context': 'https://schema.org',
@@ -152,7 +152,7 @@ function buildHomeJsonLd(PROFILE, PROJECTS) {
         '@id': websiteId,
         url: `${SITE_URL}/`,
         name: 'Yash Patadiya',
-        alternateName: 'Yash Patadiya Portfolio',
+        alternateName: ['Yash Patadiya Portfolio', 'yashpatadiya.is-a.dev'],
         publisher: { '@id': personId },
       },
       {
@@ -165,6 +165,7 @@ function buildHomeJsonLd(PROFILE, PROJECTS) {
         mainEntity: { '@id': personId },
       },
       buildPersonNode(PROFILE),
+      buildFaqNode(FAQS, 'about', `${SITE_URL}/`),
       {
         '@type': 'ItemList',
         '@id': `${SITE_URL}/#projects`,
@@ -787,7 +788,7 @@ function main() {
       ogType: 'website',
       priority: '1.0',
       changefreq: 'weekly',
-      jsonLd: buildHomeJsonLd(PROFILE, PROJECTS),
+      jsonLd: buildHomeJsonLd(PROFILE, PROJECTS, FAQS),
       bodyHtml: buildHomeBody(PROFILE, PROJECTS, EXPERIENCES, EDUCATION),
     },
     {

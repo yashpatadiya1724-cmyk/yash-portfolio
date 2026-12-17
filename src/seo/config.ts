@@ -1,4 +1,4 @@
-const rawUrl = import.meta.env.VITE_SITE_URL || 'https://yash-portfolio-puce-one.vercel.app';
+const rawUrl = import.meta.env.VITE_SITE_URL || 'https://yashpatadiya.is-a.dev';
 
 export const SITE_URL = rawUrl.replace(/\/+$/, '');
 export const SITE_NAME = 'Yash Patadiya';
